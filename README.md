@@ -11,7 +11,7 @@ animal data and carry that projection into a first-in-human starting dose.
 | 1 · Program workspace | `index.html` | Compound series queue with species coverage, current projections and review state. Search and filters work. |
 | + · New projection | `new-compound.html` | Enter a compound's measured animal IV PK and get a human projection. The allometry is computed live from your inputs. |
 | 2 · Human PK prediction | `prediction.html` | Measured rat/dog/monkey IV PK scaled to human, with every method side by side. Selecting a method updates the projection and triggers an override notice. |
-| 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Safety factor and starting dose recompute the escalation table. |
+| 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Takes a compound carried from either screen above via query parameters; NOAELs are entered, since toxicology cannot be derived from PK. |
 | 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, and known limitations. |
 
 ## What is real and what is not

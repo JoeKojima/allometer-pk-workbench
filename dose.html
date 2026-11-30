@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>First-in-human dose &middot; Allometer</title>
-<meta name="description" content="Safety-limited and exposure-guided first-in-human dose for BTX-4417, derived two independent ways. Sample data.">
+<meta name="description" content="Safety-limited and exposure-guided first-in-human dose, computed from a projected human clearance. Sample data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
     <div class="mark"><span class="glyph">A</span><span class="name">Allometer</span></div>
     <nav class="crumb" aria-label="Breadcrumb">
       <span>BTX series</span><span aria-hidden="true">/</span>
-      <span>BTX-4417</span><span aria-hidden="true">/</span>
+      <span id="crumb-id">BTX-4417</span><span aria-hidden="true">/</span>
       <span class="here">Dose projection</span>
     </nav>
     <span class="spacer"></span>
@@ -49,24 +49,28 @@
   <main>
     <div class="pagehead">
       <span class="eyebrow">Screen 3 of 4 &middot; First-in-human dose</span>
-      <h1>BTX-4417 &mdash; starting dose</h1>
-      <p class="sub">Two independent derivations. The safety-limited dose comes from the animal NOAEL by body-surface-area scaling; the exposure-guided dose comes from the projected human clearance. They are computed separately on purpose, and on this compound they disagree.</p>
+      <h1 id="d-title">Starting dose</h1>
+      <p class="sub">Two independent derivations. The safety-limited dose comes from the animal NOAEL by body-surface-area scaling; the exposure-guided dose comes from the projected human clearance. Everything recomputes as you change an input.</p>
     </div>
 
     <section class="panel">
       <div class="panel-head">
-        <h2>Inputs carried forward</h2>
-        <span class="hint">from <a href="prediction.html">the prediction screen</a></span>
+        <h2>Projected human PK</h2>
+        <span class="hint" id="d-source"></span>
       </div>
       <div class="panel-body">
         <div class="figs">
-          <div class="fig"><span class="v">4.3</span><span class="u">mL/min/kg</span><span class="k">Projected human CL</span></div>
-          <div class="fig"><span class="v">1.6</span><span class="u">L/kg</span><span class="k">Projected VD<sub>ss</sub></span></div>
-          <div class="fig"><span class="v">4.3</span><span class="u">h</span><span class="k">Projected t&frac12;</span></div>
-          <div class="fig"><span class="v">0.45</span><span class="k">Assumed oral bioavailability</span></div>
-          <div class="fig"><span class="v">2,000</span><span class="u">ng&middot;h/mL</span><span class="k">Target AUC<sub>0&ndash;24</sub></span></div>
-          <div class="fig"><span class="v">60</span><span class="u">kg</span><span class="k">Reference body weight</span></div>
+          <div class="fig"><span class="v" id="d-cl"></span><span class="u">mL/min/kg</span><span class="k">Clearance</span></div>
+          <div class="fig"><span class="v" id="d-vss"></span><span class="u">L/kg</span><span class="k">Volume of distribution</span></div>
+          <div class="fig"><span class="v" id="d-thalf"></span><span class="u">h</span><span class="k">Terminal half-life</span></div>
         </div>
+        <div class="formgrid">
+          <div class="field"><label for="d-f">Oral bioavailability <span class="u">F</span></label><input id="d-f" type="number" step="0.05" min="0.01" max="1" value="0.45" inputmode="decimal"></div>
+          <div class="field"><label for="d-auc">Target AUC <span class="u">ng&middot;h/mL</span></label><input id="d-auc" type="number" step="50" min="1" value="2000" inputmode="decimal"></div>
+          <div class="field"><label for="d-bw">Body weight <span class="u">kg</span></label><input id="d-bw" type="number" step="1" min="1" value="60" inputmode="decimal"></div>
+          <div class="field"><label for="d-noael-auc">Exposure at NOAEL <span class="u">ng&middot;h/mL</span></label><input id="d-noael-auc" type="number" step="100" min="0" value="14880" inputmode="decimal"></div>
+        </div>
+        <p class="foot">The target AUC is the exposure associated with efficacy, uncorrected for species differences in plasma protein binding. The NOAEL exposure is the animal AUC at the no-observed-adverse-effect level; leave it blank if you do not have it and the margin column will be suppressed.</p>
       </div>
     </section>
 
@@ -78,7 +82,7 @@
         </div>
         <div class="scroller">
           <table>
-            <caption>Human equivalent dose by species</caption>
+            <caption>Human equivalent dose by species &mdash; enter the NOAELs from your toxicology package</caption>
             <thead>
               <tr>
                 <th scope="col">Species</th>
@@ -87,11 +91,7 @@
                 <th scope="col" class="n">HED<span class="unit">mg/kg</span></th>
               </tr>
             </thead>
-            <tbody>
-              <tr><td>Rat</td><td class="n">45</td><td class="n">6.2</td><td class="n">7.26</td></tr>
-              <tr><td>Dog</td><td class="n">10</td><td class="n">1.8</td><td class="n">5.56</td></tr>
-              <tr class="rec"><td>Monkey <span class="pill warn">Most sensitive</span></td><td class="n">15</td><td class="n">3.1</td><td class="n">4.84</td></tr>
-            </tbody>
+            <tbody id="d-hed-rows"></tbody>
           </table>
         </div>
         <div class="panel-body">
@@ -110,7 +110,7 @@
               <span class="ci" id="d-mrsd-basis"></span>
             </div>
           </div>
-          <p class="foot">Factors are the FDA 2005 body-surface-area conversions; the human equivalent dose is the animal NOAEL divided by the species factor. The most sensitive species governs.</p>
+          <p class="foot">Factors are the FDA 2005 body-surface-area conversions &mdash; the human equivalent dose is the animal NOAEL divided by the species factor, and the most sensitive species governs. Clear a NOAEL to drop that species from the comparison.</p>
         </div>
       </section>
 
@@ -120,28 +120,20 @@
           <span class="hint">target AUC &times; CL/F</span>
         </div>
         <div class="panel-body">
-          <dl class="kv">
-            <dt>Projected CL</dt><dd>4.3 mL/min/kg</dd>
-            <dt>CL/F at F = 0.45</dt><dd>9.56 mL/min/kg = 0.573 L/h/kg</dd>
-            <dt>Target AUC</dt><dd>2,000 ng&middot;h/mL = 2.0 mg&middot;h/L</dd>
-            <dt>Dose per kg</dt><dd>2.0 &times; 0.573 = 1.15 mg/kg</dd>
-          </dl>
+          <dl class="kv" id="d-routeb"></dl>
           <div class="figs">
             <div class="fig">
-              <span class="v">69</span><span class="u">mg</span>
+              <span class="v" id="d-efficacious"></span><span class="u">mg</span>
               <span class="k">Dose for target exposure</span>
-              <span class="ci">1.15 mg/kg &times; 60 kg</span>
+              <span class="ci" id="d-efficacious-basis"></span>
             </div>
           </div>
-          <p class="foot">The target AUC is the exposure associated with efficacy in the xenograft model, uncorrected for species differences in plasma protein binding. Treat it as a planning target, not a commitment.</p>
+          <p class="foot">Assumes linear, dose-proportional kinetics and the bioavailability above. This is a planning target, not a commitment.</p>
         </div>
       </section>
     </div>
 
-    <div class="callout warn">
-      <span class="ttl">Toxicology binds before efficacy is reached</span>
-      <p>The efficacious dose is <strong id="d-ratio"></strong>&times; the safety-limited starting dose. The study therefore needs enough escalation steps to cross that gap, and the protocol should say in advance how exposure will be confirmed on the way up. This is the normal case, not an error &mdash; but it is the thing to flag in the investigator's brochure.</p>
-    </div>
+    <div id="d-binding"></div>
 
     <section class="panel">
       <div class="panel-head">
@@ -150,14 +142,18 @@
       </div>
       <div class="controls">
         <div class="field">
-          <label for="d-start">Starting dose</label>
-          <select id="d-start">
-            <option value="2.5">2.5 mg</option>
-            <option value="5" selected>5 mg</option>
-            <option value="10">10 mg</option>
-            <option value="20">20 mg</option>
+          <label for="d-start">Starting dose <span class="u">mg</span></label>
+          <input id="d-start" type="number" step="0.5" min="0.1" value="5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="d-cohorts">Cohorts</label>
+          <select id="d-cohorts">
+            <option value="4">4</option>
+            <option value="6" selected>6</option>
+            <option value="8">8</option>
           </select>
         </div>
+        <button class="btn ghost" type="button" id="d-use-mrsd">Start at the MRSD</button>
       </div>
       <div class="scroller">
         <table>
@@ -167,7 +163,7 @@
               <th scope="col" class="n">Dose<span class="unit">mg</span></th>
               <th scope="col" class="n">Predicted AUC<span class="unit">ng&middot;h/mL</span></th>
               <th scope="col" class="n">Of target</th>
-              <th scope="col" class="n">Margin to NOAEL exposure</th>
+              <th scope="col" class="n">Margin to NOAEL</th>
               <th scope="col">Flag</th>
             </tr>
           </thead>
@@ -179,7 +175,7 @@
           <span class="ttl">Starting dose exceeds the MRSD</span>
           <p id="d-over-text"></p>
         </div>
-        <p class="foot">Margin is the monkey NOAEL exposure (14,880 ng&middot;h/mL) divided by the predicted human exposure at that dose. Cohorts are flagged where the margin falls below 10-fold.</p>
+        <p class="foot" id="d-margin-note"></p>
       </div>
     </section>
 
@@ -189,10 +185,10 @@
         <div class="panel-body">
           <ul class="notes">
             <li>Linear, dose-proportional pharmacokinetics across the whole escalation range.</li>
-            <li>Oral bioavailability of 0.45, carried from the dog study and not measured in human.</li>
+            <li>The bioavailability above is carried from the animal study and not measured in human.</li>
             <li>No correction for species differences in plasma protein binding.</li>
-            <li>No accumulation on repeat dosing; the half-life supports once-daily, but this is a single-dose projection.</li>
-            <li>Healthy-volunteer physiology, 60 kg reference weight, no organ-impairment or drug-interaction adjustment.</li>
+            <li>No accumulation on repeat dosing; this is a single-dose projection.</li>
+            <li>Healthy-volunteer physiology, no organ-impairment or drug-interaction adjustment.</li>
           </ul>
         </div>
       </section>
@@ -203,7 +199,7 @@
           <ul class="notes">
             <li>It does not set the dose. It produces two numbers a DMPK reviewer and a clinical pharmacologist argue over.</li>
             <li>It does not model tissue distribution, metabolite exposure or target engagement.</li>
-            <li>It does not know about the toxicology findings behind the NOAEL &mdash; severity and reversibility change the safety factor, and that is a human judgement.</li>
+            <li>It does not know the toxicology findings behind the NOAEL &mdash; severity and reversibility change the safety factor, and that is a human judgement.</li>
             <li>It does not replace a PBPK model. For a compound with non-linear kinetics or a transporter story, use one.</li>
           </ul>
         </div>
@@ -217,6 +213,6 @@
   </main>
 </div>
 
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

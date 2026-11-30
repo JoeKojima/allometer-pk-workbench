@@ -74,6 +74,13 @@
 
   var COMPOUNDS = loadSaved().concat(BASE_COMPOUNDS);
 
+  function doseHref(c) {
+    return 'dose.html?id=' + encodeURIComponent(c.id) +
+      '&cl=' + encodeURIComponent(c.cl) +
+      (c.vss == null ? '' : '&vss=' + encodeURIComponent(c.vss)) +
+      '&method=' + encodeURIComponent(c.method || '');
+  }
+
   function pillClass(v) {
     if (v === 'In domain' || v === 'Signed off') return 'good';
     if (v === 'Edge of domain' || v === 'Needs review') return 'warn';
@@ -131,8 +138,9 @@
         tbody.innerHTML = '<tr><td colspan="8"><div class="empty">No compounds match these filters.</div></td></tr>';
       } else {
         tbody.innerHTML = rows.map(function (c) {
-          var name = c.href
-            ? '<a href="' + c.href + '">' + esc(c.id) + '</a>'
+          var target = c.href || (c.mine ? doseHref(c) : null);
+          var name = target
+            ? '<a href="' + target + '">' + esc(c.id) + '</a>'
             : '<span class="mono">' + esc(c.id) + '</span>';
           return '<tr>' +
             '<td>' + name + (c.mine ? ' <span class="pill plain">Yours</span>' : '') + '</td>' +
@@ -275,7 +283,10 @@
       }
 
       var fwd = document.getElementById('carry-forward');
-      if (fwd) fwd.textContent = 'Carry ' + m.short + ' forward to dose projection';
+      if (fwd) {
+        fwd.textContent = 'Carry ' + m.short + ' forward to dose projection';
+        fwd.href = doseHref({ id: 'BTX-4417', cl: m.cl, vss: m.vss, method: m.name });
+      }
     }
 
     function pick(key) {
@@ -302,66 +313,182 @@
 
   var cohortBody = document.getElementById('cohort-rows');
   if (cohortBody) {
-    var MIN_HED = 4.84;      // mg/kg, monkey — the most sensitive species
-    var BODY_WEIGHT = 60;    // kg, reference adult
-    var AUC_PER_MG = 29.07;  // ng.h/mL per mg, from CL/F = 0.573 L/h/kg
-    var TARGET_AUC = 2000;   // ng.h/mL
-    var NOAEL_AUC = 14880;   // ng.h/mL at the monkey NOAEL
-    var EFFICACIOUS = 69;    // mg
+    var $d = function (id) { return document.getElementById(id); };
+    var dnum = function (el) {
+      if (!el) return null;
+      var v = parseFloat(el.value);
+      return isFinite(v) && v > 0 ? v : null;
+    };
+    var dHalfLife = function (cl, vss) { return 0.693 * vss * 1000 / cl / 60; };
 
-    var sfEl = document.getElementById('d-sf');
-    var startEl = document.getElementById('d-start');
+    var params = new URLSearchParams(window.location.search);
+    var pNum = function (k, dflt) { var v = parseFloat(params.get(k)); return isFinite(v) && v > 0 ? v : dflt; };
+    var pStr = function (k, dflt) { var v = params.get(k); return v ? String(v).slice(0, 60) : dflt; };
+
+    var CARRIED = params.has('cl');
+    var CL = pNum('cl', 4.3);
+    var VSS = pNum('vss', 1.6);
+    var CMPD = pStr('id', 'BTX-4417');
+    var METHOD = pStr('method', null);
+
+    // Toxicology cannot be derived from pharmacokinetics, so the NOAELs are entered.
+    // The defaults belong to the sample compound; a carried-in compound starts blank.
+    var TOX = [
+      { key: 'rat', label: 'Rat',    factor: 6.2, dflt: 45 },
+      { key: 'dog', label: 'Dog',    factor: 1.8, dflt: 10 },
+      { key: 'mky', label: 'Monkey', factor: 3.1, dflt: 15 }
+    ];
+
+    $d('d-title').textContent = CMPD + ' — starting dose';
+    $d('crumb-id').textContent = CMPD;
+    $d('d-source').textContent = CARRIED
+      ? (METHOD ? 'carried from ' + METHOD : 'carried in from another screen')
+      : 'sample compound — projected by monkey single-species scaling';
+    $d('d-cl').textContent = CL.toFixed(1);
+    $d('d-vss').textContent = VSS.toFixed(1);
+    $d('d-thalf').textContent = dHalfLife(CL, VSS).toFixed(1);
+
+    $d('d-hed-rows').innerHTML = TOX.map(function (t) {
+      return '<tr data-tox="' + t.key + '">' +
+        '<td><label for="d-noael-' + t.key + '">' + t.label + '</label></td>' +
+        '<td class="n"><input class="cell" id="d-noael-' + t.key + '" type="number" step="0.1" min="0" ' +
+          'inputmode="decimal" placeholder="&mdash;" value="' + (CARRIED ? '' : t.dflt) + '" ' +
+          'aria-label="' + t.label + ' NOAEL"></td>' +
+        '<td class="n">' + t.factor.toFixed(1) + '</td>' +
+        '<td class="n" id="d-hed-' + t.key + '">—</td>' +
+        '</tr>';
+    }).join('');
+
+    if (CARRIED) $d('d-noael-auc').value = '';
 
     function render() {
-      var sf = parseFloat(sfEl.value);
-      var start = parseFloat(startEl.value);
-      var mrsd = (MIN_HED / sf) * BODY_WEIGHT;
+      var bw = dnum($d('d-bw')) || 70;
+      var F = dnum($d('d-f')) || 0.45;
+      var targetAuc = dnum($d('d-auc'));
+      var noaelAuc = dnum($d('d-noael-auc'));
+      var sf = parseFloat($d('d-sf').value);
 
-      var set = function (id, v) { var el = document.getElementById(id); if (el) el.innerHTML = v; };
-      set('d-mrsd', mrsd.toFixed(1));
-      set('d-mrsd-basis', 'monkey HED ' + MIN_HED.toFixed(2) + ' mg/kg ÷ ' + sf + ' × ' + BODY_WEIGHT + ' kg');
-      set('d-ratio', (EFFICACIOUS / mrsd).toFixed(1));
+      /* --- Route A: NOAEL -> human equivalent dose -> MRSD --- */
+      var governing = null;
+      TOX.forEach(function (t) {
+        var n = dnum($d('d-noael-' + t.key));
+        var cell = $d('d-hed-' + t.key);
+        var row = document.querySelector('[data-tox="' + t.key + '"]');
+        if (n === null) { cell.textContent = '—'; if (row) row.className = ''; return; }
+        var hed = n / t.factor;
+        cell.textContent = hed.toFixed(2);
+        if (!governing || hed < governing.hed) governing = { label: t.label, hed: hed, key: t.key };
+      });
+      TOX.forEach(function (t) {
+        var row = document.querySelector('[data-tox="' + t.key + '"]');
+        if (row) row.className = (governing && governing.key === t.key) ? 'rec' : '';
+      });
 
-      var over = document.getElementById('d-over');
-      if (over) {
-        over.hidden = start <= mrsd;
-        if (!over.hidden) {
-          document.getElementById('d-over-text').innerHTML =
-            'The selected starting dose of <strong>' + start + ' mg</strong> is above the safety-limited ' +
-            'maximum recommended starting dose of <strong>' + mrsd.toFixed(1) + ' mg</strong>. ' +
-            'This cannot be filed without a documented rationale and, in most cases, a protocol amendment.';
-        }
+      var mrsd = governing ? (governing.hed / sf) * bw : null;
+      $d('d-mrsd').textContent = mrsd === null ? '—' : mrsd.toFixed(1);
+      $d('d-mrsd-basis').textContent = governing
+        ? governing.label + ' HED ' + governing.hed.toFixed(2) + ' mg/kg ÷ ' + sf + ' × ' + bw + ' kg'
+        : 'enter at least one NOAEL';
+
+      /* --- Route B: target exposure -> dose --- */
+      var clF = CL / F;                      // mL/min/kg
+      var clFPerKg = clF * 0.06;             // L/h/kg
+      var clFTotal = clFPerKg * bw;          // L/h
+      var aucPerMg = 1000 / clFTotal;        // ng.h/mL per mg
+      var efficacious = targetAuc ? targetAuc / aucPerMg : null;
+
+      $d('d-routeb').innerHTML =
+        '<dt>Projected CL</dt><dd>' + CL.toFixed(1) + ' mL/min/kg</dd>' +
+        '<dt>CL/F at F = ' + F + '</dt><dd>' + clF.toFixed(2) + ' mL/min/kg = ' + clFPerKg.toFixed(3) + ' L/h/kg</dd>' +
+        '<dt>Total CL/F</dt><dd>' + clFTotal.toFixed(1) + ' L/h at ' + bw + ' kg</dd>' +
+        '<dt>Exposure per mg</dt><dd>' + aucPerMg.toFixed(2) + ' ng&middot;h/mL</dd>';
+
+      $d('d-efficacious').textContent = efficacious === null ? '—' : efficacious.toFixed(0);
+      $d('d-efficacious-basis').textContent = efficacious === null
+        ? 'enter a target AUC'
+        : (efficacious / bw).toFixed(2) + ' mg/kg × ' + bw + ' kg';
+
+      /* --- which constraint binds --- */
+      var bind = $d('d-binding');
+      if (mrsd === null || efficacious === null) {
+        bind.innerHTML = '<div class="callout"><span class="ttl">Both routes not yet computable</span><p>' +
+          (mrsd === null ? 'Enter at least one animal NOAEL to derive the safety-limited dose. ' : '') +
+          (efficacious === null ? 'Enter a target AUC to derive the exposure-guided dose. ' : '') +
+          'The two are computed independently on purpose &mdash; comparing them is the point.</p></div>';
+      } else if (efficacious > mrsd) {
+        bind.innerHTML = '<div class="callout warn"><span class="ttl">Toxicology binds before efficacy is reached</span>' +
+          '<p>The efficacious dose is <strong>' + (efficacious / mrsd).toFixed(1) + '×</strong> the safety-limited ' +
+          'starting dose of ' + mrsd.toFixed(1) + ' mg. The study needs enough escalation steps to cross that gap, and the ' +
+          'protocol should say in advance how exposure will be confirmed on the way up. This is the normal case, not an error ' +
+          '&mdash; but it is the thing to flag in the investigator’s brochure.</p></div>';
+      } else {
+        bind.innerHTML = '<div class="callout good"><span class="ttl">Target exposure sits inside the safety limit</span>' +
+          '<p>The efficacious dose of ' + efficacious.toFixed(0) + ' mg is below the maximum recommended starting dose of ' +
+          mrsd.toFixed(1) + ' mg, with <strong>' + (mrsd / efficacious).toFixed(1) + '×</strong> of headroom. That is ' +
+          'unusual and worth double-checking: confirm the NOAEL and the bioavailability assumption before relying on it.</p></div>';
       }
 
+      /* --- escalation --- */
+      var start = dnum($d('d-start')) || 1;
+      var nCohorts = parseInt($d('d-cohorts').value, 10) || 6;
       var rows = [];
-      for (var i = 0; i < 6; i += 1) {
+      for (var i = 0; i < nCohorts; i += 1) {
         var dose = start * Math.pow(2, i);
-        var auc = dose * AUC_PER_MG;
-        var frac = auc / TARGET_AUC;
-        var margin = NOAEL_AUC / auc;
-        var atTarget = frac >= 1;
-        var thinMargin = margin < 10;
-        var note, cls = '';
-        if (atTarget && thinMargin) { note = 'At target, margin under 10-fold'; cls = 'stop'; }
-        else if (thinMargin)        { note = 'Margin under 10-fold';           cls = 'stop'; }
-        else if (atTarget)          { note = 'At or above target exposure';    cls = 'good'; }
-        else                        { note = 'Below target exposure';          cls = 'plain'; }
-        rows.push(
-          '<tr>' +
+        var auc = dose * aucPerMg;
+        var frac = targetAuc ? auc / targetAuc : null;
+        var margin = noaelAuc ? noaelAuc / auc : null;
+        var atTarget = frac !== null && frac >= 1;
+        var thin = margin !== null && margin < 10;
+        var note, cls;
+        if (atTarget && thin)      { note = 'At target, margin under 10-fold'; cls = 'stop'; }
+        else if (thin)             { note = 'Margin under 10-fold';            cls = 'stop'; }
+        else if (atTarget)         { note = 'At or above target exposure';     cls = 'good'; }
+        else if (frac === null)    { note = 'No target set';                   cls = 'plain'; }
+        else                       { note = 'Below target exposure';           cls = 'plain'; }
+        rows.push('<tr>' +
           '<td class="n">' + (i + 1) + '</td>' +
           '<td class="n">' + (dose % 1 === 0 ? dose : dose.toFixed(1)) + '</td>' +
           '<td class="n">' + Math.round(auc).toLocaleString('en-US') + '</td>' +
-          '<td class="n">' + (frac * 100).toFixed(0) + '%</td>' +
-          '<td class="n">' + margin.toFixed(1) + '&times;</td>' +
+          '<td class="n">' + (frac === null ? '—' : (frac * 100).toFixed(0) + '%') + '</td>' +
+          '<td class="n">' + (margin === null ? '—' : margin.toFixed(1) + '&times;') + '</td>' +
           '<td><span class="pill ' + cls + '">' + note + '</span></td>' +
-          '</tr>'
-        );
+          '</tr>');
       }
       cohortBody.innerHTML = rows.join('');
+
+      var over = $d('d-over');
+      over.hidden = !(mrsd !== null && start > mrsd);
+      if (!over.hidden) {
+        $d('d-over-text').innerHTML = 'The selected starting dose of <strong>' + start + ' mg</strong> is above the ' +
+          'safety-limited maximum recommended starting dose of <strong>' + mrsd.toFixed(1) + ' mg</strong>. This cannot be ' +
+          'filed without a documented rationale and, in most cases, a protocol amendment.';
+      }
+
+      $d('d-margin-note').textContent = noaelAuc
+        ? 'Margin is the NOAEL exposure (' + noaelAuc.toLocaleString('en-US') +
+          ' ng·h/mL) divided by the predicted human exposure at that dose. Cohorts are flagged below 10-fold.'
+        : 'Enter the exposure at the NOAEL above to see safety margins for each cohort.';
+
+      return { mrsd: mrsd };
     }
 
-    sfEl.addEventListener('change', render);
-    startEl.addEventListener('change', render);
+    var watched = ['d-f', 'd-auc', 'd-bw', 'd-noael-auc', 'd-start', 'd-sf', 'd-cohorts'];
+    TOX.forEach(function (t) { watched.push('d-noael-' + t.key); });
+    watched.forEach(function (id) {
+      var el = $d(id);
+      if (!el) return;
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    $d('d-use-mrsd').addEventListener('click', function () {
+      var r = render();
+      if (r.mrsd === null) return;
+      var v = r.mrsd >= 10 ? Math.floor(r.mrsd) : Math.floor(r.mrsd * 10) / 10;
+      $d('d-start').value = v;
+      render();
+    });
+
     render();
   }
 
@@ -554,6 +681,21 @@
           '. Intervals span one geometric mean fold error from the reference set, not a confidence interval on this compound.';
       } else {
         $('nc-method').textContent = '';
+      }
+
+      var dlink = $('nc-dose');
+      if (dlink) {
+        if (r.best) {
+          dlink.hidden = false;
+          dlink.href = doseHref({
+            id: ($('nc-id').value || '').trim() || 'Untitled compound',
+            cl: r.best.cl.toFixed(1),
+            vss: r.best.vss == null ? null : r.best.vss.toFixed(1),
+            method: r.best.name
+          });
+        } else {
+          dlink.hidden = true;
+        }
       }
 
       renderUnavailable(r);
