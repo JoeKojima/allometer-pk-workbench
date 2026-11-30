@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <div class="rail-group">
       <div class="rail-label">Program</div>
       <a href="index.html" aria-current="page"><span class="step">1</span> Compounds</a>
+      <a href="new-compound.html"><span class="step">+</span> New projection</a>
       <a href="prediction.html"><span class="step">2</span> Predictions</a>
       <a href="dose.html"><span class="step">3</span> Dose projection</a>
     </div>
@@ -50,9 +51,12 @@
       <span class="eyebrow">Screen 1 of 4 &middot; Program workspace</span>
       <div class="headrow">
         <h1>BTX series &mdash; human PK projections</h1>
-        <a class="btn" href="prediction.html">Open BTX-4417 &rarr;</a>
+        <div class="btnrow">
+          <a class="btn" href="new-compound.html">+ New projection</a>
+          <a class="btn ghost" href="prediction.html">Open BTX-4417 &rarr;</a>
+        </div>
       </div>
-      <p class="sub">Every compound in the series with its current human clearance and volume projection, the method behind it, and whether it is inside the model's applicability domain. Projections are not final until a DMPK reviewer signs them off.</p>
+      <p class="sub">Every compound in the series with its current human clearance and volume projection, the method behind it, and whether it is inside the model's applicability domain. Projections are not final until a DMPK reviewer signs them off. To project a compound of your own, start a <a href="new-compound.html">new projection</a>.</p>
     </div>
 
     <div class="tiles">
@@ -91,6 +95,7 @@
           </select>
         </div>
         <button class="btn ghost" type="button" id="f-reset">Reset</button>
+        <button class="btn ghost" type="button" id="f-clear-saved" hidden>Clear saved</button>
         <span class="count" id="row-count"></span>
       </div>
 
@@ -127,6 +132,6 @@
   </main>
 </div>
 
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>

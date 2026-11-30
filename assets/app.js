@@ -45,7 +45,7 @@
 
   /* ---------------- sample compound series ---------------- */
 
-  var COMPOUNDS = [
+  var BASE_COMPOUNDS = [
     { id: 'BTX-4417', chemotype: 'Aminopyrimidine', rat: true,  dog: true,  monkey: true,  cl: 4.3,  vss: 1.6, method: 'Monkey single-species', gmfe: 1.87, domain: 'In domain',      review: 'Needs review', href: 'prediction.html' },
     { id: 'BTX-4221', chemotype: 'Aminopyrimidine', rat: true,  dog: true,  monkey: true,  cl: 2.1,  vss: 0.9, method: 'Monkey single-species', gmfe: 1.87, domain: 'In domain',      review: 'Signed off',   href: null },
     { id: 'BTX-4392', chemotype: 'Aminopyrimidine', rat: true,  dog: true,  monkey: false, cl: 7.1,  vss: 2.0, method: 'Rat + dog allometry',   gmfe: 2.31, domain: 'In domain',      review: 'Needs review', href: null },
@@ -55,6 +55,24 @@
     { id: 'WKN-118',  chemotype: 'Sulfonamide',     rat: true,  dog: true,  monkey: true,  cl: 1.4,  vss: 0.6, method: 'Monkey single-species', gmfe: 1.87, domain: 'In domain',      review: 'Signed off',   href: null },
     { id: 'WKN-203',  chemotype: 'Sulfonamide',     rat: true,  dog: false, monkey: true,  cl: 5.2,  vss: 1.4, method: 'Monkey single-species', gmfe: 1.87, domain: 'In domain',      review: 'Needs review', href: null }
   ];
+
+  /* ---------------- saved compounds (this browser only) ---------------- */
+
+  var STORE_KEY = 'allometer-compounds';
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveAll(list) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+
+  var COMPOUNDS = loadSaved().concat(BASE_COMPOUNDS);
 
   function pillClass(v) {
     if (v === 'In domain' || v === 'Signed off') return 'good';
@@ -117,13 +135,13 @@
             ? '<a href="' + c.href + '">' + esc(c.id) + '</a>'
             : '<span class="mono">' + esc(c.id) + '</span>';
           return '<tr>' +
-            '<td>' + name + '</td>' +
+            '<td>' + name + (c.mine ? ' <span class="pill plain">Yours</span>' : '') + '</td>' +
             '<td>' + esc(c.chemotype) + '</td>' +
             '<td><span class="chips">' + chip(c.rat, 'R') + chip(c.dog, 'D') + chip(c.monkey, 'M') + '</span></td>' +
             '<td class="n">' + c.cl.toFixed(1) + '</td>' +
-            '<td class="n">' + c.vss.toFixed(1) + '</td>' +
+            '<td class="n">' + (c.vss == null ? '\u2014' : c.vss.toFixed(1)) + '</td>' +
             '<td>' + esc(c.method) + '</td>' +
-            '<td class="n">' + c.gmfe.toFixed(2) + '&times;</td>' +
+            '<td class="n">' + (c.gmfe == null ? '\u2014' : Number(c.gmfe).toFixed(2) + '&times;') + '</td>' +
             '<td><span class="pill ' + pillClass(c.domain) + '">' + esc(c.domain) + '</span> ' +
                 '<span class="pill ' + pillClass(c.review) + '">' + esc(c.review) + '</span></td>' +
             '</tr>';
@@ -138,6 +156,17 @@
       el.addEventListener('input', render);
       el.addEventListener('change', render);
     });
+
+    var clearSaved = document.getElementById('f-clear-saved');
+    if (clearSaved) {
+      if (COMPOUNDS.some(function (c) { return c.mine; })) clearSaved.hidden = false;
+      clearSaved.addEventListener('click', function () {
+        saveAll([]);
+        COMPOUNDS = BASE_COMPOUNDS.slice();
+        clearSaved.hidden = true;
+        render();
+      });
+    }
 
     var reset = document.getElementById('f-reset');
     if (reset) reset.addEventListener('click', function () {
@@ -165,7 +194,7 @@
   if (methodBody) {
     var METHODS = [
       { key: 'monkey',     name: 'Monkey single-species',   short: 'Monkey',   basis: 'Exponent 0.75 from measured cynomolgus CL', cl: 4.3, vss: 1.6, clGmfe: 1.87, vssGmfe: 1.59, within: '60.4%', recommended: true },
-      { key: 'multifit',   name: 'Multi-species allometry', short: 'Multi b',  basis: 'Three species, exponent fitted on this compound (b = 0.66)', cl: 4.6, vss: 1.9, clGmfe: 2.31, vssGmfe: 2.03, within: '56.2%' },
+      { key: 'multifit',   name: 'Multi-species allometry', short: 'Multi b',  basis: 'Three species, exponent fitted on this compound (b = 0.66)', cl: 4.6, vss: 1.8, clGmfe: 2.31, vssGmfe: 2.03, within: '56.2%' },
       { key: 'multifixed', name: 'Multi-species, fixed 0.75', short: 'Multi .75', basis: 'Three species, exponent held at 0.75', cl: 6.1, vss: 1.8, clGmfe: 2.19, vssGmfe: 1.98, within: '58.3%' },
       { key: 'dog',        name: 'Dog single-species',      short: 'Dog',      basis: 'Exponent 0.75 from measured beagle CL', cl: 6.8, vss: 1.8, clGmfe: 2.52, vssGmfe: 1.92, within: '51.0%' },
       { key: 'rat',        name: 'Rat single-species',      short: 'Rat',      basis: 'Exponent 0.75 from measured rat CL', cl: 7.8, vss: 2.1, clGmfe: 2.61, vssGmfe: 2.01, within: '46.9%' },
@@ -333,6 +362,266 @@
 
     sfEl.addEventListener('change', render);
     startEl.addEventListener('change', render);
+    render();
+  }
+
+  /* ---------------- new projection: closed-form allometry ---------------- */
+
+  var ncIdEl = document.getElementById('nc-id');
+  if (ncIdEl) {
+    var $ = function (id) { return document.getElementById(id); };
+    var num = function (el) {
+      if (!el) return null;
+      var v = parseFloat(el.value);
+      return isFinite(v) && v > 0 ? v : null;
+    };
+
+    var SPECIES = [
+      { key: 'rat', label: 'Rat',    cl: 'nc-rat-cl', vss: 'nc-rat-vss', bw: 'nc-rat-bw', gmfeCl: 2.61, gmfeVss: 2.01, r2: '0.034' },
+      { key: 'dog', label: 'Dog',    cl: 'nc-dog-cl', vss: 'nc-dog-vss', bw: 'nc-dog-bw', gmfeCl: 2.52, gmfeVss: 1.92, r2: '0.040' },
+      { key: 'mky', label: 'Monkey', cl: 'nc-mky-cl', vss: 'nc-mky-vss', bw: 'nc-mky-bw', gmfeCl: 1.87, gmfeVss: 1.59, r2: '0.559' }
+    ];
+
+    var ORDER = ['mky', 'multifixed', 'dog', 'rat', 'multifit'];
+
+    function geoMean(a) {
+      var t = 0;
+      for (var i = 0; i < a.length; i += 1) t += Math.log(a[i]);
+      return Math.exp(t / a.length);
+    }
+    // CL per kg scales as W^(b-1); with b = 0.75 that is (Wa/Wh)^0.25.
+    function scalePerKg(perKg, wA, wH, b) { return perKg * Math.pow(wA / wH, 1 - b); }
+    function fitPowerLaw(points) {
+      var n = points.length, i, sx = 0, sy = 0, sxy = 0, sxx = 0;
+      var xs = [], ys = [];
+      for (i = 0; i < n; i += 1) { xs.push(Math.log10(points[i].w)); ys.push(Math.log10(points[i].total)); }
+      for (i = 0; i < n; i += 1) { sx += xs[i]; sy += ys[i]; }
+      var mx = sx / n, my = sy / n;
+      for (i = 0; i < n; i += 1) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) * (xs[i] - mx); }
+      if (sxx === 0) return null;
+      var b = sxy / sxx;
+      return { b: b, a: Math.pow(10, my - b * mx) };
+    }
+    function halfLife(cl, vss) { return 0.693 * vss * 1000 / cl / 60; }
+
+    function compute() {
+      var wH = num($('nc-human-bw')) || 70;
+      var sp = SPECIES.map(function (d) {
+        return { def: d, key: d.key, label: d.label,
+                 cl: num($(d.cl)), vss: num($(d.vss)), bw: num($(d.bw)) || 1 };
+      });
+      var withCl = sp.filter(function (x) { return x.cl !== null; });
+      var withVss = sp.filter(function (x) { return x.vss !== null; });
+      var vssMean = withVss.length ? geoMean(withVss.map(function (x) { return x.vss; })) : null;
+
+      var rows = [];
+      sp.forEach(function (x) {
+        if (x.cl === null) return;
+        var factor = Math.pow(x.bw / wH, 0.25);
+        rows.push({
+          key: x.key,
+          name: x.label + ' single-species',
+          basis: 'Exponent 0.75 on measured ' + x.label.toLowerCase() + ' clearance',
+          cl: scalePerKg(x.cl, x.bw, wH, 0.75),
+          vss: x.vss,
+          vssNote: x.vss === null ? 'no ' + x.label.toLowerCase() + ' VDss entered' : null,
+          gmfeCl: x.def.gmfeCl,
+          gmfeVss: x.def.gmfeVss,
+          working: x.cl.toFixed(1) + ' × (' + x.bw + ' / ' + wH + ')^0.25 = ' +
+                   x.cl.toFixed(1) + ' × ' + factor.toFixed(3) + ' = ' +
+                   scalePerKg(x.cl, x.bw, wH, 0.75).toFixed(1) + ' mL/min/kg'
+        });
+      });
+
+      if (withCl.length >= 2) {
+        var pts = withCl.map(function (x) { return { w: x.bw, total: x.cl * x.bw }; });
+        var as = pts.map(function (p) { return p.total / Math.pow(p.w, 0.75); });
+        var aGm = geoMean(as);
+        var clFixed = aGm * Math.pow(wH, 0.75) / wH;
+        rows.push({
+          key: 'multifixed',
+          name: 'Multi-species, fixed b = 0.75',
+          basis: withCl.length + ' species, exponent held at 0.75',
+          cl: clFixed, vss: vssMean,
+          vssNote: withVss.length ? 'geometric mean of ' + withVss.length + ' species, per kg' : 'no VDss entered',
+          gmfeCl: 2.19, gmfeVss: 1.98,
+          working: 'a = ' + aGm.toFixed(2) + ' (geometric mean across species), CL = a × ' +
+                   wH + '^0.75 / ' + wH + ' = ' + clFixed.toFixed(1) + ' mL/min/kg'
+        });
+        var f = fitPowerLaw(pts);
+        if (f) {
+          var clFit = f.a * Math.pow(wH, f.b) / wH;
+          rows.push({
+            key: 'multifit',
+            name: 'Multi-species, fitted b',
+            basis: withCl.length + ' species, exponent fitted on this compound (b = ' + f.b.toFixed(2) + ')',
+            cl: clFit, vss: vssMean,
+            vssNote: withVss.length ? 'geometric mean of ' + withVss.length + ' species, per kg' : 'no VDss entered',
+            gmfeCl: 2.31, gmfeVss: 2.03,
+            working: 'b = ' + f.b.toFixed(2) + ', a = ' + f.a.toFixed(2) + ', CL = a × ' +
+                     wH + '^' + f.b.toFixed(2) + ' / ' + wH + ' = ' + clFit.toFixed(1) + ' mL/min/kg'
+          });
+        }
+      }
+
+      var best = null;
+      for (var i = 0; i < ORDER.length && !best; i += 1) {
+        for (var j = 0; j < rows.length; j += 1) if (rows[j].key === ORDER[i]) { best = rows[j]; break; }
+      }
+
+      return { rows: rows, best: best, sp: sp, withCl: withCl, withVss: withVss, wH: wH,
+               hasMonkey: sp.some(function (x) { return x.key === 'mky' && x.cl !== null; }) };
+    }
+
+    function renderUnavailable(r) {
+      var missing = [];
+      r.sp.forEach(function (x) {
+        if (x.cl === null) missing.push({ m: x.label + ' single-species', why: 'no ' + x.label.toLowerCase() + ' clearance entered' });
+      });
+      if (r.withCl.length < 2) missing.push({ m: 'Multi-species allometry', why: 'needs clearance for at least two species' });
+      missing.push({ m: 'Structure-only QSAR', why: 'not implemented here — it needs a trained model, not arithmetic' });
+      $('nc-unavailable').innerHTML =
+        '<div class="foot" style="margin-bottom:0.5rem;font-weight:600">Not available for this compound</div>' +
+        '<ul class="unavail">' + missing.map(function (x) {
+          return '<li><span class="m">' + esc(x.m) + '</span><span>' + esc(x.why) + '</span></li>';
+        }).join('') + '</ul>';
+    }
+
+    function renderDomain(r) {
+      var mw = num($('nc-mw'));
+      var out = [];
+      if (!r.withCl.length) {
+        out.push(['stop', 'No animal clearance entered',
+          'Allometry needs at least one species. With none, only a structure-only model could help, and that is the weakest method on the reference set.']);
+      }
+      if (mw && (mw < 150 || mw > 700)) {
+        out.push(['warn', 'Molecular weight outside 150–700 Da',
+          'The reference compounds sit inside that range, so the quoted fold errors may not transfer.']);
+      }
+      if (r.hasMonkey) {
+        out.push(['good', 'Monkey data present',
+          'The best-performing method on the reference set is available: R² 0.559 for clearance, 0.770 for volume.']);
+      } else if (r.withCl.length) {
+        out.push(['warn', 'No monkey data',
+          'Monkey single-species scaling is the strongest method and it is unavailable here. This is the common case — monkey PK exists for only 118 of 371 compounds in the public corpus.']);
+      }
+      out.push(['plain', 'Structure not provided',
+        'The chemical-similarity check against the 96 reference compounds was not run, so no in-domain claim is made.']);
+
+      $('nc-domain').innerHTML = out.map(function (x) {
+        var cls = x[0] === 'plain' ? 'callout' : 'callout ' + x[0];
+        return '<div class="' + cls + '" style="margin-bottom:0.6rem"><span class="ttl">' +
+               esc(x[1]) + '</span><p>' + esc(x[2]) + '</p></div>';
+      }).join('');
+    }
+
+    function render() {
+      var r = compute();
+
+      $('nc-rows').innerHTML = r.rows.length
+        ? r.rows.map(function (m) {
+            var isBest = r.best && m.key === r.best.key;
+            return '<tr class="' + (isBest ? 'sel rec' : '') + '">' +
+              '<td><strong>' + esc(m.name) + '</strong>' + (isBest ? ' <span class="pill good">Recommended</span>' : '') +
+                '<div class="foot" style="white-space:normal;max-width:30ch">' + esc(m.basis) + '</div></td>' +
+              '<td class="n">' + m.cl.toFixed(1) + '</td>' +
+              '<td class="n">' + (m.vss == null ? '—' : m.vss.toFixed(1)) + '</td>' +
+              '<td class="n">' + (m.vss == null ? '—' : halfLife(m.cl, m.vss).toFixed(1)) + '</td>' +
+              '<td class="n">' + m.gmfeCl.toFixed(2) + '× / ' + m.gmfeVss.toFixed(2) + '×</td>' +
+              '</tr>';
+          }).join('')
+        : '<tr><td colspan="5"><div class="empty">Nothing to compute yet.</div></td></tr>';
+
+      var hasBest = !!r.best;
+      $('nc-empty').hidden = hasBest;
+      $('nc-result').hidden = !hasBest;
+
+      if (hasBest) {
+        var m = r.best;
+        $('nc-method').innerHTML = 'via <span class="mono">' + esc(m.name) + '</span>';
+        $('nc-cl').textContent = m.cl.toFixed(1);
+        $('nc-cl-ci').textContent = (m.cl / m.gmfeCl).toFixed(1) + ' – ' + (m.cl * m.gmfeCl).toFixed(1) + ' mL/min/kg';
+        if (m.vss == null) {
+          $('nc-vss').textContent = '—';
+          $('nc-vss-ci').textContent = m.vssNote || 'no VDss entered';
+          $('nc-thalf').textContent = '—';
+        } else {
+          $('nc-vss').textContent = m.vss.toFixed(1);
+          $('nc-vss-ci').textContent = (m.vss / m.gmfeVss).toFixed(1) + ' – ' + (m.vss * m.gmfeVss).toFixed(1) + ' L/kg';
+          $('nc-thalf').textContent = halfLife(m.cl, m.vss).toFixed(1);
+        }
+        $('nc-working').innerHTML = 'Working: ' + esc(m.working) +
+          '. Intervals span one geometric mean fold error from the reference set, not a confidence interval on this compound.';
+      } else {
+        $('nc-method').textContent = '';
+      }
+
+      renderUnavailable(r);
+      renderDomain(r);
+      return r;
+    }
+
+    var INPUT_IDS = ['nc-id', 'nc-chemotype', 'nc-mw', 'nc-logd', 'nc-human-bw'];
+    SPECIES.forEach(function (d) { INPUT_IDS.push(d.cl, d.vss, d.bw); });
+    INPUT_IDS.forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', render);
+    });
+
+    $('nc-example').addEventListener('click', function () {
+      var vals = {
+        'nc-id': 'BTX-4417', 'nc-chemotype': 'Aminopyrimidine', 'nc-mw': '438', 'nc-logd': '2.8',
+        'nc-rat-cl': '31.9', 'nc-rat-vss': '2.1', 'nc-rat-bw': '0.25',
+        'nc-dog-cl': '11.1', 'nc-dog-vss': '1.8', 'nc-dog-bw': '10',
+        'nc-mky-cl': '8.3', 'nc-mky-vss': '1.6', 'nc-mky-bw': '5',
+        'nc-human-bw': '70'
+      };
+      Object.keys(vals).forEach(function (k) { if ($(k)) $(k).value = vals[k]; });
+      $('nc-saved-msg').innerHTML = '';
+      render();
+    });
+
+    $('nc-clear').addEventListener('click', function () {
+      INPUT_IDS.forEach(function (id) { if ($(id)) $(id).value = ''; });
+      $('nc-rat-bw').value = '0.25';
+      $('nc-dog-bw').value = '10';
+      $('nc-mky-bw').value = '5';
+      $('nc-human-bw').value = '70';
+      $('nc-saved-msg').innerHTML = '';
+      render();
+    });
+
+    $('nc-save').addEventListener('click', function () {
+      var r = render();
+      if (!r.best) {
+        $('nc-saved-msg').innerHTML = '<p class="foot" style="color:var(--stop)">Enter clearance for at least one species first.</p>';
+        return;
+      }
+      var id = ($('nc-id').value || '').trim() || 'Untitled compound';
+      var entry = {
+        id: id,
+        chemotype: ($('nc-chemotype').value || '').trim() || 'Unspecified',
+        rat: r.sp[0].cl !== null,
+        dog: r.sp[1].cl !== null,
+        monkey: r.sp[2].cl !== null,
+        cl: Number(r.best.cl.toFixed(1)),
+        vss: r.best.vss == null ? null : Number(r.best.vss.toFixed(1)),
+        method: r.best.name,
+        gmfe: r.best.gmfeCl,
+        domain: 'Domain not checked',
+        review: 'Needs review',
+        href: null,
+        mine: true
+      };
+      var list = loadSaved();
+      list = list.filter(function (c) { return c.id !== entry.id; });
+      list.unshift(entry);
+      var ok = saveAll(list);
+      $('nc-saved-msg').innerHTML = ok
+        ? '<p class="saved">Saved. ' + esc(id) + ' now appears on the <a href="index.html">compounds screen</a>.</p>'
+        : '<p class="foot" style="color:var(--stop)">This browser is blocking local storage, so the compound could not be saved. The projection above is still valid.</p>';
+    });
+
     render();
   }
 

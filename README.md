@@ -9,6 +9,7 @@ animal data and carry that projection into a first-in-human starting dose.
 | Screen | File | What it shows |
 | --- | --- | --- |
 | 1 · Program workspace | `index.html` | Compound series queue with species coverage, current projections and review state. Search and filters work. |
+| + · New projection | `new-compound.html` | Enter a compound's measured animal IV PK and get a human projection. The allometry is computed live from your inputs. |
 | 2 · Human PK prediction | `prediction.html` | Measured rat/dog/monkey IV PK scaled to human, with every method side by side. Selecting a method updates the projection and triggers an override notice. |
 | 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Safety factor and starting dose recompute the escalation table. |
 | 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, and known limitations. |
@@ -28,6 +29,24 @@ The three findings the model card leads with are the ones that matter:
 1. Linear-space R² is approximately zero; the apparent skill lives in the log transform.
 2. There is no uncontaminated held-out test set — 5 of 315 external compounds have all three species.
 3. The best-performing method needs monkey data, which exists for only 118 of 371 compounds.
+
+## The arithmetic is real
+
+The entry screen is not a stub. Single-species scaling, the multi-species power law at a fixed
+0.75 exponent, and the same law with the exponent fitted to your three points are all computed
+from what you type, and the working is printed under the projection so you can check it by hand:
+
+    CL_human = CL_animal × (W_animal / W_human)^0.25
+
+What the entry screen deliberately does *not* do is predict from structure alone. That needs a
+trained model rather than arithmetic, and on the reference set it is the weakest method anyway.
+
+Removing a species shows the point the model card makes: delete the monkey row and the tool falls
+back to multi-species scaling and tells you the best-performing method is no longer available.
+That is the normal case — monkey PK exists for only 118 of 371 compounds in the public corpus.
+
+Compounds you save are kept in your own browser's local storage. Nothing is sent anywhere, and
+they are not visible to anyone else.
 
 ## Running it locally
 

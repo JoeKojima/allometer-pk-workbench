@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New projection &middot; Allometer</title>
+<meta name="description" content="Enter a compound's measured animal IV pharmacokinetics and get a human projection.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=4">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark"><span class="glyph">A</span><span class="name">Allometer</span></div>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <span>Oncology DMPK</span><span aria-hidden="true">/</span>
+      <span class="here">New projection</span>
+    </nav>
+    <span class="spacer"></span>
+    <span class="badge-sandbox">SANDBOX &middot; SAMPLE DATA</span>
+    <span class="ver">Model v0.4.1</span>
+    <button class="theme-btn" type="button">Dark</button>
+    <span class="avatar" title="Signed in as JK">JK</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-group">
+      <div class="rail-label">Program</div>
+      <a href="index.html"><span class="step">1</span> Compounds</a>
+      <a href="new-compound.html" aria-current="page"><span class="step">+</span> New projection</a>
+      <a href="prediction.html"><span class="step">2</span> Predictions</a>
+      <a href="dose.html"><span class="step">3</span> Dose projection</a>
+    </div>
+    <div class="rail-group">
+      <div class="rail-label">Governance</div>
+      <a href="model-card.html"><span class="step">4</span> Model card</a>
+      <a class="off" aria-disabled="true" href="#">Data sources</a>
+      <a class="off" aria-disabled="true" href="#">Audit log</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="pagehead">
+      <span class="eyebrow">New projection</span>
+      <div class="headrow">
+        <h1>Project human PK for a new compound</h1>
+        <div class="btnrow">
+          <button class="btn ghost" type="button" id="nc-example">Load worked example</button>
+          <button class="btn ghost" type="button" id="nc-clear">Clear</button>
+        </div>
+      </div>
+      <p class="sub">Enter what you have measured. Every method that your data supports is computed as you type &mdash; the arithmetic is closed-form, not a fitted model, so you can check it by hand. Leave a species blank if you have not run it.</p>
+    </div>
+
+    <div class="grid two">
+      <div style="display:flex;flex-direction:column;gap:1.35rem;min-width:0">
+
+        <section class="panel">
+          <div class="panel-head"><h2>Compound</h2></div>
+          <div class="panel-body">
+            <div class="formgrid">
+              <div class="field"><label for="nc-id">Compound ID</label><input id="nc-id" type="text" placeholder="e.g. BTX-5102" autocomplete="off"></div>
+              <div class="field"><label for="nc-chemotype">Chemotype</label><input id="nc-chemotype" type="text" placeholder="e.g. Aminopyrimidine" autocomplete="off"></div>
+              <div class="field"><label for="nc-mw">Molecular weight <span class="u">Da</span></label><input id="nc-mw" type="number" min="0" step="1" placeholder="438" inputmode="decimal"></div>
+              <div class="field"><label for="nc-logd">LogD<sub>7.4</sub></label><input id="nc-logd" type="number" step="0.1" placeholder="2.8" inputmode="decimal"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Measured animal IV pharmacokinetics</h2>
+            <span class="hint">Leave blank where you have no study</span>
+          </div>
+          <div class="scroller">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Species</th>
+                  <th scope="col" class="n">Body weight<span class="unit">kg</span></th>
+                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><label for="nc-rat-cl">Rat</label></td>
+                  <td class="n"><input class="cell" id="nc-rat-bw" type="number" step="0.01" min="0" value="0.25" inputmode="decimal" aria-label="Rat body weight"></td>
+                  <td class="n"><input class="cell" id="nc-rat-cl" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal"></td>
+                  <td class="n"><input class="cell" id="nc-rat-vss" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal" aria-label="Rat volume of distribution"></td>
+                </tr>
+                <tr>
+                  <td><label for="nc-dog-cl">Dog</label></td>
+                  <td class="n"><input class="cell" id="nc-dog-bw" type="number" step="0.1" min="0" value="10" inputmode="decimal" aria-label="Dog body weight"></td>
+                  <td class="n"><input class="cell" id="nc-dog-cl" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal"></td>
+                  <td class="n"><input class="cell" id="nc-dog-vss" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal" aria-label="Dog volume of distribution"></td>
+                </tr>
+                <tr>
+                  <td><label for="nc-mky-cl">Monkey</label></td>
+                  <td class="n"><input class="cell" id="nc-mky-bw" type="number" step="0.1" min="0" value="5" inputmode="decimal" aria-label="Monkey body weight"></td>
+                  <td class="n"><input class="cell" id="nc-mky-cl" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal"></td>
+                  <td class="n"><input class="cell" id="nc-mky-vss" type="number" step="0.1" min="0" placeholder="&mdash;" inputmode="decimal" aria-label="Monkey volume of distribution"></td>
+                </tr>
+                <tr class="nul">
+                  <td><label for="nc-human-bw">Human target</label></td>
+                  <td class="n"><input class="cell" id="nc-human-bw" type="number" step="1" min="1" value="70" inputmode="decimal" aria-label="Human body weight"></td>
+                  <td class="n">&mdash;</td>
+                  <td class="n">&mdash;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Methods your data supports</h2></div>
+          <div class="scroller">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+                  <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
+                  <th scope="col" class="n">GMFE<span class="unit">reference set</span></th>
+                </tr>
+              </thead>
+              <tbody id="nc-rows"></tbody>
+            </table>
+          </div>
+          <div class="panel-body">
+            <div id="nc-unavailable"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.35rem;min-width:0">
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Projected human PK</h2>
+            <span class="hint" id="nc-method"></span>
+          </div>
+          <div class="panel-body">
+            <div id="nc-empty" class="empty" style="padding:0">Enter clearance for at least one species to see a projection.</div>
+            <div id="nc-result" hidden>
+              <div class="figs">
+                <div class="fig"><span class="v" id="nc-cl"></span><span class="u">mL/min/kg</span><span class="k">Clearance</span><span class="ci" id="nc-cl-ci"></span></div>
+                <div class="fig"><span class="v" id="nc-vss"></span><span class="u">L/kg</span><span class="k">Volume of distribution</span><span class="ci" id="nc-vss-ci"></span></div>
+                <div class="fig"><span class="v" id="nc-thalf"></span><span class="u">h</span><span class="k">Terminal half-life</span><span class="ci">from CL and VD<sub>ss</sub></span></div>
+              </div>
+              <p class="foot" id="nc-working"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Applicability</h2></div>
+          <div class="panel-body">
+            <div id="nc-domain"></div>
+            <p class="foot">A full domain check needs the structure, so it can compare this compound against the 96 reference compounds by chemical similarity. This mockup has no structure input, so it checks only what it can see: molecular weight and which species you measured.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Save to series</h2></div>
+          <div class="panel-body">
+            <p class="foot">Adds this compound to the queue on the compounds screen. It is stored in this browser only &mdash; nothing is sent anywhere, and your teammates will not see it.</p>
+            <div class="btnrow">
+              <button class="btn" type="button" id="nc-save">Add to BTX series</button>
+            </div>
+            <div id="nc-saved-msg"></div>
+          </div>
+        </section>
+
+        <div class="callout">
+          <span class="ttl">Why no structure field?</span>
+          <p>The structure-only model would let you project PK with no animal data at all. It is the weakest method on the reference set and it is the one this mockup does not implement &mdash; it needs fingerprints, descriptors and a trained model, not arithmetic. Everything on this page is closed-form scaling you could do on paper.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="pagenav">
+      <a href="index.html">&larr; Back: compounds</a>
+      <a href="model-card.html">How accurate is this? &rarr;</a>
+    </div>
+  </main>
+</div>
+
+<script src="assets/app.js?v=4"></script>
+</body>
+</html>
