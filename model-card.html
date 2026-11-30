@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Model card &middot; Allometer</title>
+<meta name="description" content="Measured accuracy, species coverage and known limitations for the Allometer scaling methods.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark"><span class="glyph">A</span><span class="name">Allometer</span></div>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <span>Governance</span><span aria-hidden="true">/</span>
+      <span class="here">Model card</span>
+    </nav>
+    <span class="spacer"></span>
+    <span class="badge-sandbox">SANDBOX &middot; SAMPLE DATA</span>
+    <span class="ver">Model v0.4.1</span>
+    <button class="theme-btn" type="button">Dark</button>
+    <span class="avatar" title="Signed in as JK">JK</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-group">
+      <div class="rail-label">Program</div>
+      <a href="index.html"><span class="step">1</span> Compounds</a>
+      <a href="prediction.html"><span class="step">2</span> Predictions</a>
+      <a href="dose.html"><span class="step">3</span> Dose projection</a>
+    </div>
+    <div class="rail-group">
+      <div class="rail-label">Governance</div>
+      <a href="model-card.html" aria-current="page"><span class="step">4</span> Model card</a>
+      <a class="off" aria-disabled="true" href="#">Data sources</a>
+      <a class="off" aria-disabled="true" href="#">Audit log</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="pagehead">
+      <span class="eyebrow">Screen 4 of 4 &middot; Model card</span>
+      <h1>Allometer scaling methods &mdash; measured performance</h1>
+      <p class="sub">Unlike the compound data on the other screens, nothing on this page is invented. Every figure below is measured on public data and reproducible from the scripts in the project's scoping folder.</p>
+    </div>
+
+    <div class="callout good">
+      <span class="ttl">Intended use</span>
+      <p>Projecting human clearance and steady-state volume of distribution for <strong>small molecules with measured IV pharmacokinetics in at least one preclinical species</strong>, to support first-in-human dose selection. Not validated for biologics, macrocycles, prodrugs, or compounds with non-linear or transporter-mediated kinetics.</p>
+    </div>
+
+    <section class="panel">
+      <div class="scroller">
+        <table>
+          <caption>Clearance &mdash; 96 compounds with complete rat, dog, monkey and human data</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col" class="n">R&sup2;<span class="unit">log&#8321;&#8320;</span></th>
+              <th scope="col" class="n">GMFE</th>
+              <th scope="col" class="n">Within 2-fold</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rec"><td><strong>Monkey single-species</strong></td><td class="n">0.559</td><td class="n">1.87&times;</td><td class="n">60.4%</td></tr>
+            <tr><td>Multi-species, fixed b = 0.75</td><td class="n">0.293</td><td class="n">2.19&times;</td><td class="n">58.3%</td></tr>
+            <tr><td>Multi-species, fitted b</td><td class="n">0.241</td><td class="n">2.31&times;</td><td class="n">56.2%</td></tr>
+            <tr><td>Dog single-species</td><td class="n">0.040</td><td class="n">2.52&times;</td><td class="n">51.0%</td></tr>
+            <tr><td>Rat single-species</td><td class="n">0.034</td><td class="n">2.61&times;</td><td class="n">46.9%</td></tr>
+            <tr class="nul"><td>Geometric-mean null &mdash; predict one constant</td><td class="n">0.000</td><td class="n">2.81&times;</td><td class="n">39.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scroller">
+        <table>
+          <caption>Volume of distribution &mdash; same 96 compounds</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col" class="n">R&sup2;<span class="unit">log&#8321;&#8320;</span></th>
+              <th scope="col" class="n">GMFE</th>
+              <th scope="col" class="n">Within 2-fold</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rec"><td><strong>Monkey single-species</strong></td><td class="n">0.770</td><td class="n">1.59&times;</td><td class="n">77.1%</td></tr>
+            <tr><td>Mean of three species, per kg</td><td class="n">0.604</td><td class="n">1.79&times;</td><td class="n">69.8%</td></tr>
+            <tr><td>Rat single-species</td><td class="n">0.521</td><td class="n">2.01&times;</td><td class="n">62.5%</td></tr>
+            <tr><td>Dog single-species</td><td class="n">0.436</td><td class="n">1.92&times;</td><td class="n">68.8%</td></tr>
+            <tr><td>Multi-species, fitted b</td><td class="n">0.405</td><td class="n">2.03&times;</td><td class="n">66.7%</td></tr>
+            <tr class="nul"><td>Geometric-mean null</td><td class="n">0.000</td><td class="n">2.92&times;</td><td class="n">29.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-body">
+        <p class="foot">No fitting to human data in any allometry row &mdash; these are closed-form extrapolations with standard body weights (rat 0.25 kg, dog 10 kg, monkey 5 kg, human 70 kg). Monkey single-species scaling beats the three-species power law on both endpoints, which is the classic result in the allometry literature.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Species coverage in the public corpus</h2>
+        <span class="hint">of 371 compounds with any animal IV PK</span>
+      </div>
+      <div class="panel-body">
+        <div class="bars">
+          <div class="bar" data-bar="307" data-bar-max="371"><span class="lb">Rat</span><span class="tr"><span class="fl"></span></span><span class="vl">307</span></div>
+          <div class="bar" data-bar="246" data-bar-max="371"><span class="lb">Dog</span><span class="tr"><span class="fl"></span></span><span class="vl">246</span></div>
+          <div class="bar mid" data-bar="193" data-bar-max="371"><span class="lb">Rat + dog</span><span class="tr"><span class="fl"></span></span><span class="vl">193</span></div>
+          <div class="bar" data-bar="118" data-bar-max="371"><span class="lb">Monkey</span><span class="tr"><span class="fl"></span></span><span class="vl">118</span></div>
+          <div class="bar" data-bar="108" data-bar-max="371"><span class="lb">Rat + monkey</span><span class="tr"><span class="fl"></span></span><span class="vl">108</span></div>
+          <div class="bar" data-bar="100" data-bar-max="371"><span class="lb">Dog + monkey</span><span class="tr"><span class="fl"></span></span><span class="vl">100</span></div>
+          <div class="bar key" data-bar="96" data-bar-max="371"><span class="lb">All three species</span><span class="tr"><span class="fl"></span></span><span class="vl">96</span></div>
+        </div>
+        <p class="foot">Counted as compounds with both CL and VD<sub>ss</sub> for every species in the combination, plus human CL and VD<sub>ss</sub>. Monkey is the bottleneck, and it is the species the best-performing method needs.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Structure-only reference model</h2>
+        <span class="hint">reproduction of the published open-source model</span>
+      </div>
+      <div class="scroller">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Endpoint</th>
+              <th scope="col" class="n">n</th>
+              <th scope="col" class="n">Our R&sup2;</th>
+              <th scope="col" class="n">Published R&sup2;</th>
+              <th scope="col" class="n">Our GMFE</th>
+              <th scope="col" class="n">Published GMFE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Clearance</td><td class="n">289</td><td class="n">0.489</td><td class="n">0.46</td><td class="n">1.88&times;</td><td class="n">1.95&times;</td></tr>
+            <tr><td>Volume of distribution</td><td class="n">47</td><td class="n">0.413</td><td class="n">0.39</td><td class="n">2.38&times;</td><td class="n">2.46&times;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-body">
+        <p class="foot">Reproduced within about 0.03 R&sup2; of the published figures on the model's own 315-compound external test set, scored in log&#8321;&#8320; space. Our n is lower because 13 of the 315 structures fail the package's own standardisation routine on our toolkit version. These figures are measured on a different, larger compound set than the allometry tables above, so the two are <strong>not</strong> directly comparable.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Known limitations</h2></div>
+      <div class="panel-body">
+        <ol class="notes">
+          <li><strong>R&sup2; in linear space is approximately zero</strong> &mdash; &minus;0.03 for volume and +0.04 for clearance on the structure-only model. All the apparent skill lives in the log transform. Read every R&sup2; on this page as a log-space figure and prefer the fold errors.</li>
+          <li><strong>There is no uncontaminated held-out test set.</strong> Only 5 of the 315 external-test compounds have all three animal species, and all 96 reference compounds sit inside the published model's training data. No clean head-to-head between allometry and the structure-only model is possible with public data.</li>
+          <li><strong>The reference compounds are easier than real candidates.</strong> They are well-studied marketed drugs with clean, well-replicated IV data. Expect wider fold errors on a novel chemotype, and treat the applicability-domain flag as the first thing to read, not the last.</li>
+          <li><strong>The best method is usually unavailable.</strong> Monkey single-species scaling wins on both endpoints, but monkey data exists for only 118 of 371 compounds in the public corpus &mdash; and for 5 of the 8 compounds in this sample series. The method you can actually use is often not the one that performs best.</li>
+          <li><strong>Agreement between methods is not accuracy.</strong> When several methods converge they may share the same bias, most often an animal study that mis-estimates clearance in the same direction for every species. Convergence should raise confidence only alongside an in-domain flag.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="grid two">
+      <section class="panel">
+        <div class="panel-head"><h2>Data sources and licensing</h2></div>
+        <div class="panel-body">
+          <ul class="notes">
+            <li><strong>Animal and human PK training data</strong> &mdash; redistributed by the PKSmart project under Apache-2.0 (code and data) and CC BY 4.0 (Zenodo deposit and paper), with attribution to the upstream compilation.</li>
+            <li><strong>Human IV PK, 1,352 compounds</strong> &mdash; Lombardo et al. 2018, <em>Drug Metab Dispos</em> 46(11). Article is open access; the supplementary workbook carries no explicit open licence, so it is used for analysis and not redistributed.</li>
+            <li><strong>Animal IV PK, 399 drugs</strong> &mdash; Lombardo et al. 2013, <em>J Clin Pharmacol</em> 53(2). Subscription only; reached here through the PKSmart derivative rather than the original supplement.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Version history</h2></div>
+        <div class="panel-body">
+          <dl class="kv">
+            <dt>v1.2.0</dt><dd class="prose">Current. Added fitted-exponent multi-species fit and the applicability-domain check.</dd>
+            <dt>v1.1.0</dt><dd class="prose">Added dog and rat single-species rows and the geometric-mean null baseline.</dd>
+            <dt>v1.0.2</dt><dd class="prose">Corrected monkey standard body weight from 4 kg to 5 kg.</dd>
+          </dl>
+          <p class="foot">Reference set frozen 21 Nov 2026 at 96 compounds. Changing the reference set changes every fold error on this page and requires a version bump.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="pagenav">
+      <a href="dose.html">&larr; Back: first-in-human dose</a>
+      <a href="index.html">Return to compounds &rarr;</a>
+    </div>
+  </main>
+</div>
+
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>

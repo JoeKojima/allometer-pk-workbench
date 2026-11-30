@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Human PK prediction &middot; Allometer</title>
+<meta name="description" content="BTX-4417 human clearance and volume projection, every scaling method side by side. Sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark"><span class="glyph">A</span><span class="name">Allometer</span></div>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <span>Oncology DMPK</span><span aria-hidden="true">/</span>
+      <span>BTX series</span><span aria-hidden="true">/</span>
+      <span class="here">BTX-4417</span>
+    </nav>
+    <span class="spacer"></span>
+    <span class="badge-sandbox">SANDBOX &middot; SAMPLE DATA</span>
+    <span class="ver">Model v0.4.1</span>
+    <button class="theme-btn" type="button">Dark</button>
+    <span class="avatar" title="Signed in as JK">JK</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-group">
+      <div class="rail-label">Program</div>
+      <a href="index.html"><span class="step">1</span> Compounds</a>
+      <a href="prediction.html" aria-current="page"><span class="step">2</span> Predictions</a>
+      <a href="dose.html"><span class="step">3</span> Dose projection</a>
+    </div>
+    <div class="rail-group">
+      <div class="rail-label">Governance</div>
+      <a href="model-card.html"><span class="step">4</span> Model card</a>
+      <a class="off" aria-disabled="true" href="#">Data sources</a>
+      <a class="off" aria-disabled="true" href="#">Audit log</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="pagehead">
+      <span class="eyebrow">Screen 2 of 4 &middot; Human PK prediction</span>
+      <div class="headrow">
+        <h1>BTX-4417</h1>
+        <span class="pill warn">Needs review</span>
+      </div>
+      <p class="sub">Measured preclinical IV pharmacokinetics scaled to a standard 70 kg human. Pick the method you intend to file; the projection, the interval and the dose screen all follow your choice.</p>
+    </div>
+
+    <section class="panel">
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>Chemotype</dt><dd class="prose">Aminopyrimidine</dd>
+          <dt>Molecular weight</dt><dd>438 Da</dd>
+          <dt>LogD<sub>7.4</sub></dt><dd>2.8</dd>
+          <dt>Modality</dt><dd class="prose">Small molecule, oral</dd>
+          <dt>Series</dt><dd class="prose">BTX &mdash; Oncology DMPK</dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="grid two">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Projected human PK</h2>
+          <span class="hint">via <span id="p-method" class="mono"></span></span>
+        </div>
+        <div class="panel-body">
+          <div class="figs">
+            <div class="fig">
+              <span class="v" id="p-cl"></span><span class="u">mL/min/kg</span>
+              <span class="k">Clearance</span>
+              <span class="ci" id="p-cl-ci"></span>
+            </div>
+            <div class="fig">
+              <span class="v" id="p-vss"></span><span class="u">L/kg</span>
+              <span class="k">Volume of distribution</span>
+              <span class="ci" id="p-vss-ci"></span>
+            </div>
+            <div class="fig">
+              <span class="v" id="p-thalf"></span><span class="u">h</span>
+              <span class="k">Terminal half-life</span>
+              <span class="ci" id="p-thalf-ci"></span>
+            </div>
+          </div>
+          <p class="foot">Intervals span one geometric mean fold error either side of the point estimate, taken from the method's performance on the reference set &mdash; not a confidence interval on this compound.</p>
+          <div class="callout warn" id="override" hidden>
+            <span class="ttl">Override of the default method</span>
+            <p id="ov-text"></p>
+          </div>
+          <div class="btnrow">
+            <a class="btn" href="dose.html" id="carry-forward">Carry forward to dose projection</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Applicability domain</h2>
+          <span class="hint"><span class="pill good">In domain</span></span>
+        </div>
+        <div class="panel-body">
+          <dl class="kv">
+            <dt>Nearest neighbour</dt><dd>0.62 Tanimoto</dd>
+            <dt>Neighbours &ge; 0.50</dt><dd>24 compounds</dd>
+            <dt>Reference set</dt><dd>96 compounds</dd>
+            <dt>Chemotype present</dt><dd class="prose">Yes &mdash; 11 aminopyrimidines in the reference set</dd>
+          </dl>
+          <p class="foot">The domain check compares this structure against the reference compounds the scaling methods were characterised on. It says whether the quoted fold errors are likely to transfer &mdash; not whether the prediction is right.</p>
+          <div class="callout">
+            <span class="ttl">What would push this out of domain</span>
+            <ul>
+              <li>No neighbour above 0.40 Tanimoto</li>
+              <li>A modality the reference set does not cover, such as a macrocycle or a biologic</li>
+              <li>Molecular weight outside 150&ndash;700 Da</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="scroller">
+        <table>
+          <caption>Measured preclinical IV pharmacokinetics</caption>
+          <thead>
+            <tr>
+              <th scope="col">Species</th>
+              <th scope="col" class="n">Body weight<span class="unit">kg</span></th>
+              <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+              <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+              <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
+              <th scope="col" class="n">f<sub>u,p</sub></th>
+              <th scope="col">Study</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rat, Sprague-Dawley</td><td class="n">0.25</td><td class="n">31.9</td><td class="n">2.1</td><td class="n">0.8</td><td class="n">0.09</td><td>IV 1.0 mg/kg, n = 3</td></tr>
+            <tr><td>Dog, beagle</td><td class="n">10</td><td class="n">11.1</td><td class="n">1.8</td><td class="n">1.9</td><td class="n">0.12</td><td>IV 0.5 mg/kg, n = 3</td></tr>
+            <tr><td>Monkey, cynomolgus</td><td class="n">5</td><td class="n">8.3</td><td class="n">1.6</td><td class="n">2.2</td><td class="n">0.11</td><td>IV 0.5 mg/kg, n = 3</td></tr>
+            <tr class="nul"><td>Human, projected</td><td class="n">70</td><td class="n">4.3</td><td class="n">1.6</td><td class="n">4.3</td><td class="n">0.10</td><td>default method</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-body">
+        <p class="foot">The default projection is arithmetic you can check by hand: single-species scaling with exponent 0.75 multiplies the monkey value by (5&nbsp;/&nbsp;70)<sup>0.25</sup>&nbsp;=&nbsp;0.517, so 8.3&nbsp;&times;&nbsp;0.517&nbsp;=&nbsp;4.3&nbsp;mL/min/kg. Volume per kilogram carries over unchanged.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Method comparison</h2>
+        <span class="hint">Select a row to carry that method forward</span>
+      </div>
+      <div class="panel-body">
+        <div class="strip">
+          <div class="track" id="strip-track"></div>
+          <div class="axis"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
+          <p class="foot">Projected human clearance, mL/min/kg. The spread between methods is about two-fold &mdash; wider than the stated interval of any single one of them.</p>
+        </div>
+      </div>
+      <div class="scroller">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+              <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+              <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
+              <th scope="col" class="n">GMFE<span class="unit">CL / VD<sub>ss</sub></span></th>
+              <th scope="col" class="n">Within 2-fold<span class="unit">CL</span></th>
+            </tr>
+          </thead>
+          <tbody id="method-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid two">
+      <section class="panel">
+        <div class="panel-head"><h2>Provenance</h2></div>
+        <div class="panel-body">
+          <dl class="kv">
+            <dt>Allometry engine</dt><dd>allometry v1.2.0</dd>
+            <dt>QSAR engine</dt><dd>qsar-iv v0.4.1</dd>
+            <dt>Reference set</dt><dd>96 compounds, frozen 21 Nov 2026</dd>
+            <dt>Standard weights</dt><dd>0.25 / 10 / 5 / 70 kg</dd>
+            <dt>Run</dt><dd>29 Nov 2026 14:02 UTC</dd>
+            <dt>Requested by</dt><dd class="prose">JK &middot; recorded in the audit log</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Read this before you file the number</h2></div>
+        <div class="panel-body">
+          <ul class="notes">
+            <li>Fold errors come from the reference set, not from this compound. They describe how the method behaved on 96 well-studied drugs, which are easier than a novel candidate.</li>
+            <li>Agreement between methods is not accuracy. All six can be wrong in the same direction, and on this compound the two best-performing methods happen to agree.</li>
+            <li>The structure-only QSAR row is measured on a different, larger compound set, so its fold errors are not comparable with the rows above it.</li>
+            <li>R&sup2; in linear space is close to zero for every method here. The reported skill lives in the log transform; treat these as fold-error estimates, not variance explained.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="pagenav">
+      <a href="index.html">&larr; Back: compounds</a>
+      <a href="dose.html">Next: first-in-human dose &rarr;</a>
+    </div>
+  </main>
+</div>
+
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>

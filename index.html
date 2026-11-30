@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Program workspace &middot; Allometer</title>
+<meta name="description" content="Allometer: animal-to-human pharmacokinetic translation workbench. Sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark"><span class="glyph">A</span><span class="name">Allometer</span></div>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <span>Programs</span><span aria-hidden="true">/</span>
+      <span>Oncology DMPK</span><span aria-hidden="true">/</span>
+      <span class="here">BTX series</span>
+    </nav>
+    <span class="spacer"></span>
+    <span class="badge-sandbox">SANDBOX &middot; SAMPLE DATA</span>
+    <span class="ver">Model v0.4.1</span>
+    <button class="theme-btn" type="button">Dark</button>
+    <span class="avatar" title="Signed in as JK">JK</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-group">
+      <div class="rail-label">Program</div>
+      <a href="index.html" aria-current="page"><span class="step">1</span> Compounds</a>
+      <a href="prediction.html"><span class="step">2</span> Predictions</a>
+      <a href="dose.html"><span class="step">3</span> Dose projection</a>
+    </div>
+    <div class="rail-group">
+      <div class="rail-label">Governance</div>
+      <a href="model-card.html"><span class="step">4</span> Model card</a>
+      <a class="off" aria-disabled="true" href="#">Data sources</a>
+      <a class="off" aria-disabled="true" href="#">Audit log</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="pagehead">
+      <span class="eyebrow">Screen 1 of 4 &middot; Program workspace</span>
+      <div class="headrow">
+        <h1>BTX series &mdash; human PK projections</h1>
+        <a class="btn" href="prediction.html">Open BTX-4417 &rarr;</a>
+      </div>
+      <p class="sub">Every compound in the series with its current human clearance and volume projection, the method behind it, and whether it is inside the model's applicability domain. Projections are not final until a DMPK reviewer signs them off.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><span class="v" id="t-total">&mdash;</span><span class="k">Compounds in series</span></div>
+      <div class="tile"><span class="v" id="t-all3">&mdash;</span><span class="k">With rat, dog and monkey IV PK</span></div>
+      <div class="tile flag"><span class="v" id="t-pending">&mdash;</span><span class="k">Awaiting review</span></div>
+      <div class="tile stop"><span class="v" id="t-out">&mdash;</span><span class="k">Outside applicability domain</span></div>
+    </div>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="field grow">
+          <label for="f-q">Search</label>
+          <input id="f-q" type="search" placeholder="Compound ID or chemotype" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-chemotype">Chemotype</label>
+          <select id="f-chemotype"><option value="">All</option></select>
+        </div>
+        <div class="field">
+          <label for="f-species">Animal data</label>
+          <select id="f-species">
+            <option value="">Any</option>
+            <option value="all3">All three species</option>
+            <option value="monkey">Has monkey</option>
+            <option value="none">No animal PK</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-review">Review state</label>
+          <select id="f-review">
+            <option value="">Any</option>
+            <option value="Needs review">Needs review</option>
+            <option value="Signed off">Signed off</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+        <button class="btn ghost" type="button" id="f-reset">Reset</button>
+        <span class="count" id="row-count"></span>
+      </div>
+
+      <div class="scroller">
+        <table>
+          <caption>Current projections &mdash; standard 70 kg human</caption>
+          <thead>
+            <tr>
+              <th scope="col">Compound</th>
+              <th scope="col">Chemotype</th>
+              <th scope="col">Animal IV PK<span class="unit">rat / dog / monkey</span></th>
+              <th scope="col" class="n">Human CL<span class="unit">mL/min/kg</span></th>
+              <th scope="col" class="n">Human VD<sub>ss</sub><span class="unit">L/kg</span></th>
+              <th scope="col">Method</th>
+              <th scope="col" class="n">GMFE<span class="unit">reference set</span></th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="compound-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="callout">
+      <span class="ttl">About this workbench</span>
+      <p>Allometer projects human clearance and volume of distribution from measured preclinical IV pharmacokinetics, then carries the projection into a first-in-human starting dose. It shows every method side by side rather than a single answer, because the methods disagree and the disagreement is information.</p>
+      <p>All compound, sponsor and study data on these screens is fictional. Every accuracy figure &mdash; fold error, within-2-fold rate, R&sup2;, species coverage &mdash; is measured, and comes from the scoping run documented in the <a href="model-card.html">model card</a>.</p>
+    </div>
+
+    <div class="pagenav">
+      <span class="foot">Screen 1 of 4</span>
+      <a href="prediction.html">Next: human PK prediction &rarr;</a>
+    </div>
+  </main>
+</div>
+
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>
