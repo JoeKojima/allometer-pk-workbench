@@ -154,6 +154,44 @@ def test_cross_species_methods_by_hand():
     assert close(xs.project("vdss", "unbound", one, "rat", "monkey", np.array([0.5]), np.array([0.25]))[0], 4.15)
 
 
+def test_rule_of_exponents_branches():
+    sources = ("rat", "dog", "monkey")
+    w = np.array([xs.WEIGHT_KG[sp] for sp in sources])
+    # An exact power law with b = 0.65 stays on simple allometry.
+    per_kg = (2.0 * w**0.65 / w)[None, :]
+    got, b = xs.rule_of_exponents(per_kg, sources, "human")
+    assert close(b[0], 0.65, 1e-9) and close(got[0], 2.0 * 70.0**0.65 / 70.0, 1e-9)
+    # With b near 0.83 it switches to the MLP correction, which is exact when
+    # CL x MLP is itself a power law.
+    mlp = np.array([xs.mlp_years(xs.BRAIN_KG[sp], xs.WEIGHT_KG[sp]) for sp in sources])
+    per_kg = (3.0 * w**1.3 / mlp / w)[None, :]
+    got, b = xs.rule_of_exponents(per_kg, sources, "human")
+    assert 0.70 < b[0] <= 1.0
+    assert close(got[0], 3.0 * 70.0**1.3 / xs.mlp_years(1.45, 70.0) / 70.0, 1e-9)
+    # Sacher's equation gives the textbook human figure of about 93 years.
+    assert abs(xs.mlp_years(1.53, 70.0) - 93.4) < 0.5
+
+
+def test_tang_and_oie_tozer_by_hand():
+    sources = ("rat", "dog")
+    w = np.array([0.25, 10.0])
+    per_kg = (5.0 * w**0.75 / w)[None, :]
+    got = xs.tang(per_kg, sources, np.array([0.2]), np.array([0.1]))[0]
+    assert close(got, 33.35 * (5.0 / 2.0) ** 0.77 / 70.0, 1e-9)
+    # Same binding in both species gives back the source volume.
+    v = xs.oie_tozer(np.array([1.5]), np.array([0.3]), np.array([0.3]))[0]
+    assert close(v, 1.5, 1e-12)
+    # A source volume below plasma plus extracellular space falls back to per kg.
+    assert close(xs.oie_tozer(np.array([0.05]), np.array([0.9]), np.array([0.1]))[0], 0.05)
+
+
+def test_bias_correction_never_uses_the_compound_it_corrects():
+    e = np.log10(np.array([2.0] * 9 + [200.0]))
+    out = xs.cross_validated_correction(e, ("t",))
+    # The outlier's correction is estimated only from the 2-fold errors.
+    assert close(out[-1], math.log10(100.0), 1e-9)
+
+
 def test_cross_species_constants_are_in_step_with_the_interface():
     js = (REPO / "assets" / "app.js").read_text(encoding="utf-8")
     for sp in xs.SPECIES:
@@ -232,6 +270,8 @@ def test_committed_cross_species_results_are_current():
     assert committed["scenarios"] == fresh["scenarios"]
     assert xs.JS_PATH.read_text(encoding="utf-8") == xs.js_module(xs.compact(fresh))
     assert (HERE / "results" / "CROSS_SPECIES.md").read_text(encoding="utf-8") == xs.markdown(fresh)
+    table_path = ev.fetch_table(HERE / ".cache")
+    assert xs.REFERENCE_PATH.read_text(encoding="utf-8") == xs.reference_module(xs.reference_compounds(table_path))
 
 
 # -------------------------------------------------------------------- runner
