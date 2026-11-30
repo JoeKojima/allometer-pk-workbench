@@ -9,6 +9,7 @@ measures what the range shown next to each projection actually covers.
 ```
 python3 eval/evaluate.py                 # fetch the pinned table, write eval/results/
 python3 eval/evaluate.py --update-card   # also regenerate the section in model-card.html
+python3 eval/cross_species.py            # every direction between rat, dog, monkey and human
 python3 eval/test_evaluate.py            # or: python3 -m pytest eval
 ```
 
@@ -22,10 +23,13 @@ To use a copy you already have, pass `--animal-csv path/to/Animal_PK_data.csv`.
 | File | What it is |
 | --- | --- |
 | `evaluate.py` | Methods, populations and metrics. The methods mirror `assets/app.js`. |
+| `cross_species.py` | Every source-to-target direction among the four species, and the data file the cross-species screen reads. |
 | `report.py` | Formatting only: the Markdown report and the model card section. |
 | `test_evaluate.py` | Hand-worked metric checks, parity with the worked example on the prediction screen, a check that the fold errors here match the ones in `app.js`, and the reproduction of the card. |
 | `results/REPORT.md` | Full tables. Generated. |
 | `results/metrics.json` | The same figures, machine-readable. Generated. |
+| `results/CROSS_SPECIES.md`, `results/cross_species.json` | Cross-species tables. Generated. |
+| `../assets/cross-species-data.js` | The compact figures the cross-species screen shows. Generated; a test fails if it drifts. |
 
 The section of `model-card.html` between the `eval:begin` and `eval:end` comments is generated
 too. Change `report.py` and rerun with `--update-card` instead of editing it in place. A test fails
@@ -72,6 +76,31 @@ Pinned table, run on 30 November 2026. Intervals in parentheses are 95% bootstra
    clearance at a nominal 80% (n = 210) and 68% for rat volume (n = 211). Dog clearance held up
    (81%, n = 149). This is why the model card section calibrates each method on every compound
    it can run on.
+
+## Cross-species directions
+
+`cross_species.py` treats each of rat, dog, monkey and human as a target in turn and every other
+species, alone or pooled, as a source: 28 combinations, all with at least 59 compounds. Methods
+are allometry (b = 0.75 for clearance, 1 for volume), fraction of liver blood flow (Davies and
+Morris, 1993), the same laws on unbound values, and the geometric mean across source species.
+
+1. **One species to another is a 2–3× problem in every direction.** Single-species clearance GMFE
+   runs from 1.94× (monkey and human, either way) to 2.93× (rat and human). The 80% range is
+   ÷× 2.9 to ÷× 4.9 for clearance.
+2. **Allometric error is symmetric.** Projecting A from B misses by the same fold as B from A,
+   because one is the inverse of the other. Only the bias changes sign: rat over-projects human
+   clearance by 1.55× on average, and human under-projects rat by the same factor.
+3. **Correcting for plasma binding rarely helps, and sometimes hurts.** For clearance, an unbound
+   method measurably beat its plain counterpart (paired 95% interval below 1) in 4 of 28
+   combinations, all pooled ones targeting dog or human. Between monkey and human it is 1.30×
+   worse (1.09–1.57). The screen uses an unbound method only where it measurably won.
+4. **Liver blood flow is no better than allometry.** It ties for monkey and human and loses
+   everywhere else, by the most for rat, where it over-projects human clearance 2.4×.
+5. **Pooling helps most when the target sits in the middle.** Rat, dog and human together give
+   monkey clearance at 1.74× (n = 100), against 1.87× from human alone.
+
+PD has no equivalent public dataset, so the screen's PD figures (potency carried over unbound,
+turnover scaled by weight to the 0.25) are shown without ranges.
 
 ## Found while reproducing, not changed here
 

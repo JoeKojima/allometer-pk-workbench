@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import cross_species as xs  # noqa: E402
 import evaluate as ev  # noqa: E402
 import report  # noqa: E402
 
@@ -141,6 +142,28 @@ def test_constants_are_in_step_with_the_interface():
     assert m and float(m.group(1)) == ev.HUMAN_KG
 
 
+def test_cross_species_methods_by_hand():
+    one = np.array([8.3])
+    # Allometry in either direction is the same law as the human projection.
+    assert close(xs.project("cl", "allometry", one, "monkey", "human")[0], ev.scale_single(one, 5.0, 70.0, 0.75)[0])
+    assert close(xs.project("cl", "allometry", one, "human", "rat")[0], 8.3 * (70.0 / 0.25) ** 0.25)
+    assert close(xs.project("cl", "flow", one, "rat", "dog")[0], 8.3 * 30.9 / 55.2)
+    got = xs.project("cl", "unbound", one, "dog", "human", np.array([0.2]), np.array([0.1]))[0]
+    assert close(got, 8.3 / 0.2 * 0.1 * (10.0 / 70.0) ** 0.25)
+    assert close(xs.project("vdss", "per_kg", one, "rat", "monkey")[0], 8.3)
+    assert close(xs.project("vdss", "unbound", one, "rat", "monkey", np.array([0.5]), np.array([0.25]))[0], 4.15)
+
+
+def test_cross_species_constants_are_in_step_with_the_interface():
+    js = (REPO / "assets" / "app.js").read_text(encoding="utf-8")
+    for sp in xs.SPECIES:
+        m = re.search(r"key: '%s',\s+label: '[^']+',\s+bw: ([\d.]+),\s+q: ([\d.]+), km: \d+,\s+data: '%s'" % (sp, sp), js)
+        assert m, sp
+        assert float(m.group(1)) == xs.WEIGHT_KG[sp], sp
+        assert float(m.group(2)) == xs.LIVER_FLOW[sp], sp
+    assert "var DATA_ORDER = ['%s'];" % "', '".join(xs.SPECIES) in js
+
+
 # -------------------------------------------------------- pinned table needed
 
 _RESULTS = None
@@ -181,6 +204,34 @@ def test_model_card_section_is_current():
     committed = json.loads((HERE / "results" / "metrics.json").read_text(encoding="utf-8"))
     html = (REPO / "model-card.html").read_text(encoding="utf-8")
     assert report.splice_card(html, report.card_html(committed)) == html
+
+
+_CROSS = None
+
+
+def cross():
+    global _CROSS
+    if _CROSS is None:
+        results()  # skips when the table cannot be reached
+        table = xs.load_table(ev.fetch_table(HERE / ".cache"))
+        _CROSS = ev.strip_private(xs.run(table))
+    return _CROSS
+
+
+def test_cross_species_human_rows_match_the_main_evaluation():
+    # Monkey to human by allometry is the card's monkey row, scored on every
+    # compound with monkey and human clearance.
+    mine = cross()["scenarios"]["monkey>human"]["endpoints"]["cl"]["methods"]["monkey:allometry"]
+    theirs = results()["scenarios"]["monkey|all"]["endpoints"]["cl"]["methods"]["monkey"]
+    assert mine["n"] == 122 and close(mine["gmfe"], theirs["gmfe"], 0.05)
+
+
+def test_committed_cross_species_results_are_current():
+    fresh = cross()
+    committed = json.loads((HERE / "results" / "cross_species.json").read_text(encoding="utf-8"))
+    assert committed["scenarios"] == fresh["scenarios"]
+    assert xs.JS_PATH.read_text(encoding="utf-8") == xs.js_module(xs.compact(fresh))
+    assert (HERE / "results" / "CROSS_SPECIES.md").read_text(encoding="utf-8") == xs.markdown(fresh)
 
 
 # -------------------------------------------------------------------- runner

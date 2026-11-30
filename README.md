@@ -1,7 +1,7 @@
 # Allometer — animal-to-human PK translation workbench
 
 A clickable interface mockup for Team 16 (Schuylkill River Trading), Penn CIS Senior Design.
-Four screens showing how a DMPK group would project human pharmacokinetics from preclinical
+Five screens showing how a DMPK group would project human pharmacokinetics from preclinical
 animal data and carry that projection into a first-in-human starting dose.
 
 **Live site:** see the repository's GitHub Pages URL.
@@ -10,6 +10,7 @@ animal data and carry that projection into a first-in-human starting dose.
 | --- | --- | --- |
 | 1 · Program workspace | `index.html` | Compound series queue with species coverage, current projections and review state. Search and filters work. |
 | + · New projection | `new-compound.html` | Enter a compound's measured animal IV PK and get a human projection. The allometry is computed live from your inputs. |
+| ↔ · Cross-species translation | `translate.html` | Enter measured PK in any of seven species (mouse, rat, rabbit, monkey, dog, minipig, human) and project it to any other. Also carries PD potency across species unbound, simulates a steady-state regimen in the target, and converts doses between species by body surface area and by equal exposure. |
 | 2 · Human PK prediction | `prediction.html` | Measured rat/dog/monkey IV PK scaled to human, with every method side by side. Selecting a method updates the projection and triggers an override notice. |
 | 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Takes a compound carried from either screen above via query parameters; NOAELs are entered, since toxicology cannot be derived from PK. |
 | 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, what the displayed range covers, and known limitations. |
@@ -66,6 +67,15 @@ python3 eval/test_evaluate.py
 Needs numpy. Findings and method notes are in [`eval/README.md`](eval/README.md); full tables are
 in [`eval/results/REPORT.md`](eval/results/REPORT.md).
 
+`eval/cross_species.py` does the same for every direction between rat, dog, monkey and human,
+not just towards human. It writes [`eval/results/CROSS_SPECIES.md`](eval/results/CROSS_SPECIES.md)
+and `assets/cross-species-data.js`, which is where every range on the cross-species screen comes
+from.
+
+```
+python3 eval/cross_species.py
+```
+
 ## Running it locally
 
 No build step and no dependencies. Any static server works:
@@ -78,6 +88,7 @@ Then open <http://localhost:8731>.
 
 ## Stack
 
-Hand-written HTML, one stylesheet, one script. No framework. Instrument Sans and JetBrains
+Hand-written HTML, one stylesheet, one script, plus one generated data file
+(`assets/cross-species-data.js`). No framework. Instrument Sans and JetBrains
 Mono from Google Fonts; everything else is inline. Light and dark themes follow the system
 setting and can be toggled from the header.

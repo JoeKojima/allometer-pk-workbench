@@ -388,5 +388,24 @@ td:has(> input.cell) { padding-top: 0.35rem; padding-bottom: 0.35rem; }
   .topbar-in { gap: 0.5rem 0.75rem; }
 }
 
+/* ---------- cross-species: steady-state concentration chart ---------- */
+.tx input.cell { width: 4.3rem; }
+.tx table:has(#tx-inputs) th, .tx #tx-inputs td { padding-left: 0.45rem; padding-right: 0.45rem; }
+.pkchart { position: relative; }
+.pkchart-plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; }
+.pkchart-plot .grid-line { stroke: var(--rule-soft); stroke-width: 1; }
+.pkchart-plot .axis-text { fill: var(--ink-faint); font-family: var(--mono); font-size: 10px; }
+.pkchart-plot .ref-line { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 4 3; }
+.pkchart-plot .ref-text { fill: var(--ink-soft); font-family: var(--body); font-size: 10.5px; }
+.pkchart-plot .conc { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pkchart-plot .conc-wash { fill: var(--brand); opacity: 0.1; }
+.pkchart-plot .cross { stroke: var(--ink-faint); stroke-width: 1; }
+.pkchart-plot .dot { fill: var(--brand); stroke: var(--panel); stroke-width: 2; }
+.pkchart-tip {
+  position: absolute; pointer-events: none; z-index: 2;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--shadow);
+  padding: 0.3rem 0.5rem; font-family: var(--mono); font-size: 0.74rem; color: var(--ink); white-space: nowrap;
+}
+
 /* The hidden attribute must beat the display rules above it. */
 [hidden] { display: none !important; }
