@@ -12,7 +12,7 @@ animal data and carry that projection into a first-in-human starting dose.
 | + · New projection | `new-compound.html` | Enter a compound's measured animal IV PK and get a human projection. The allometry is computed live from your inputs. |
 | 2 · Human PK prediction | `prediction.html` | Measured rat/dog/monkey IV PK scaled to human, with every method side by side. Selecting a method updates the projection and triggers an override notice. |
 | 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Takes a compound carried from either screen above via query parameters; NOAELs are entered, since toxicology cannot be derived from PK. |
-| 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, and known limitations. |
+| 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, what the displayed range covers, and known limitations. |
 
 ## What is real and what is not
 
@@ -22,7 +22,9 @@ All compound, sponsor and study data is **fictional**, and every screen carries 
 Every methodology figure is **measured** and reproducible — the allometry R², geometric mean
 fold error and within-2-fold rates, the species coverage counts, the reproduction of the
 published structure-only model, and the licensing position. Those come from the team's own
-scoping run (`pk-scoping/FINDINGS.md` in the project folder, not in this repository).
+scoping run (`pk-scoping/FINDINGS.md` in the project folder, not in this repository). The
+allometry tables and species coverage counts are also recomputed independently by
+`eval/evaluate.py`, which is in this repository.
 
 The three findings the model card leads with are the ones that matter:
 
@@ -47,6 +49,22 @@ That is the normal case — monkey PK exists for only 118 of 371 compounds in th
 
 Compounds you save are kept in your own browser's local storage. Nothing is sent anywhere, and
 they are not visible to anyone else.
+
+## Evaluation
+
+`eval/` is a standalone evaluation of the scaling methods on the public PKSmart animal PK table.
+It reproduces the model card's accuracy tables, then measures what the card did not have: how
+often the range shown next to a projection held the measured human value (a little over half the
+time), and how wide a range has to be to hold it 80% or 90% of the time. It generates the "What the
+displayed range covers" section of the model card.
+
+```
+python3 eval/evaluate.py --update-card
+python3 eval/test_evaluate.py
+```
+
+Needs numpy. Findings and method notes are in [`eval/README.md`](eval/README.md); full tables are
+in [`eval/results/REPORT.md`](eval/results/REPORT.md).
 
 ## Running it locally
 
