@@ -767,6 +767,10 @@
     render();
   }
 
+  /* ---------------- shared with assets/translate.js ---------------- */
+
+  window.Allometer = { esc: esc, doseHref: doseHref, loadSaved: loadSaved, saveAll: saveAll };
+
   /* ---------------- screen 4: model card bars ---------------- */
 
   document.querySelectorAll('[data-bar]').forEach(function (el) {

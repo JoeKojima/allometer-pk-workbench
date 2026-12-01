@@ -9,6 +9,7 @@ measures what the range shown next to each projection actually covers.
 ```
 python3 eval/evaluate.py                 # fetch the pinned table, write eval/results/
 python3 eval/evaluate.py --update-card   # also regenerate the section in model-card.html
+python3 eval/cross_species.py            # every direction between rat, dog, monkey and human
 python3 eval/test_evaluate.py            # or: python3 -m pytest eval
 ```
 
@@ -22,10 +23,14 @@ To use a copy you already have, pass `--animal-csv path/to/Animal_PK_data.csv`.
 | File | What it is |
 | --- | --- |
 | `evaluate.py` | Methods, populations and metrics. The methods mirror `assets/app.js`. |
+| `cross_species.py` | Every source-to-target direction among the four species, with bias correction and the named corrections, and the two data files the cross-species screen reads. |
 | `report.py` | Formatting only: the Markdown report and the model card section. |
 | `test_evaluate.py` | Hand-worked metric checks, parity with the worked example on the prediction screen, a check that the fold errors here match the ones in `app.js`, and the reproduction of the card. |
 | `results/REPORT.md` | Full tables. Generated. |
 | `results/metrics.json` | The same figures, machine-readable. Generated. |
+| `results/CROSS_SPECIES.md`, `results/cross_species.json` | Cross-species tables. Generated. |
+| `../assets/cross-species-data.js` | The compact figures the cross-species screen shows, including error quantiles for target attainment. Generated; a test fails if it drifts. |
+| `../assets/reference-compounds.js` | Structures and PK for the similar-compound check. Generated. |
 
 The section of `model-card.html` between the `eval:begin` and `eval:end` comments is generated
 too. Change `report.py` and rerun with `--update-card` instead of editing it in place. A test fails
@@ -73,6 +78,48 @@ Pinned table, run on 30 November 2026. Intervals in parentheses are 95% bootstra
    (81%, n = 149). This is why the model card section calibrates each method on every compound
    it can run on.
 
+## Cross-species directions
+
+`cross_species.py` treats each of rat, dog, monkey and human as a target in turn and every other
+species, alone or pooled, as a source: 28 combinations, all with at least 59 compounds. Methods
+are allometry (b = 0.75 for clearance, 1 for volume), fraction of liver blood flow (Davies and
+Morris, 1993), the same laws on unbound values, and the geometric mean across source species.
+
+1. **One species to another is a 2–3× problem in every direction.** Single-species clearance GMFE
+   runs from 1.94× (monkey and human, either way) to 2.93× (rat and human). The 80% range is
+   ÷× 2.9 to ÷× 4.9 for clearance.
+2. **Allometric error is symmetric.** Projecting A from B misses by the same fold as B from A,
+   because one is the inverse of the other. Only the bias changes sign: rat over-projects human
+   clearance by 1.55× on average, and human under-projects rat by the same factor.
+3. **Correcting for plasma binding rarely helps, and sometimes hurts.** For clearance, an unbound
+   method measurably beat its plain counterpart (paired 95% interval below 1) in 4 of 28
+   combinations, all pooled ones targeting dog or human. Between monkey and human it is 1.30×
+   worse (1.09–1.57). The screen uses an unbound method only where it measurably won.
+4. **Liver blood flow is no better than allometry.** It ties for monkey and human and loses
+   everywhere else, by the most for rat, where it over-projects human clearance 2.4×.
+5. **Pooling helps most when the target sits in the middle.** Rat, dog and human together give
+   monkey clearance at 1.74× (n = 100), against 1.87× from human alone.
+
+6. **Dividing out the measured bias helps where the bias is large.** Each method is also scored
+   with its mean bias in that direction divided out, the bias estimated by 10-fold
+   cross-validation so no compound corrects itself. It measurably helped in 45 of 359
+   method-direction pairs: rat to human clearance 2.93× → 2.69×, rat to human volume 2.38× →
+   2.10×, and every liver-blood-flow projection from rat (3.50× → 2.70× to human). Where the bias
+   is small the correction changes nothing. The screen applies it only where it measurably helped.
+7. **The named corrections do not beat simple pooling.** The rule of exponents (Mahmood and
+   Balian 1996) trails the geometric mean of single-species projections in all four
+   three-species combinations, badly towards rat (3.01× against 2.02×). Tang-Mayersohn (2005)
+   ties with pooling for human (0.94×–0.99× of its error, every interval spanning 1). Øie-Tozer
+   volume measurably beat per-kg volume in one combination of 28 (dog, with monkey, to human).
+   They are on the screen because people will ask for them, ranked by what they measured.
+
+PD has no equivalent public dataset, so the screen's PD figures (potency carried over unbound,
+turnover scaled by weight to the 0.25, tumor growth carried over unchanged) are shown without
+ranges.
+
+`cross_species.py` also writes `assets/reference-compounds.js`: the name, structure and measured
+PK of each compound in the table, which the screen's similar-compound check compares against.
+
 ## Found while reproducing, not changed here
 
 Three places where the fold error the interface attaches to a row is not the measured fold error
@@ -106,7 +153,9 @@ those numbers.
 
 ## Data
 
-The PKSmart table is not copied into this repository. It is fetched from
-`github.com/srijitseal/PKSmart` (Apache-2.0) at commit `661aa31`. If you use it, cite Seal et al.,
+The evaluation fetches the PKSmart table from `github.com/srijitseal/PKSmart` (Apache-2.0) at
+commit `661aa31` rather than committing it. The one derived copy in the repository is
+`assets/reference-compounds.js` (names, structures and PK, for the similar-compound check), which
+carries the source and licence in its header. If you use it, cite Seal et al.,
 "PKSmart: An Open-Source Computational Model to Predict in vivo Pharmacokinetics of Small
 Molecules", bioRxiv 2024.02.02.578658.

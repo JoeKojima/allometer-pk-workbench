@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import cross_species as xs  # noqa: E402
 import evaluate as ev  # noqa: E402
 import report  # noqa: E402
 
@@ -141,6 +142,72 @@ def test_constants_are_in_step_with_the_interface():
     assert m and float(m.group(1)) == ev.HUMAN_KG
 
 
+def test_cross_species_methods_by_hand():
+    one = np.array([8.3])
+    # Allometry in either direction is the same law as the human projection.
+    assert close(xs.project("cl", "allometry", one, "monkey", "human")[0], ev.scale_single(one, 5.0, 70.0, 0.75)[0])
+    assert close(xs.project("cl", "allometry", one, "human", "rat")[0], 8.3 * (70.0 / 0.25) ** 0.25)
+    assert close(xs.project("cl", "flow", one, "rat", "dog")[0], 8.3 * 30.9 / 55.2)
+    got = xs.project("cl", "unbound", one, "dog", "human", np.array([0.2]), np.array([0.1]))[0]
+    assert close(got, 8.3 / 0.2 * 0.1 * (10.0 / 70.0) ** 0.25)
+    assert close(xs.project("vdss", "per_kg", one, "rat", "monkey")[0], 8.3)
+    assert close(xs.project("vdss", "unbound", one, "rat", "monkey", np.array([0.5]), np.array([0.25]))[0], 4.15)
+
+
+def test_rule_of_exponents_branches():
+    sources = ("rat", "dog", "monkey")
+    w = np.array([xs.WEIGHT_KG[sp] for sp in sources])
+    # An exact power law with b = 0.65 stays on simple allometry.
+    per_kg = (2.0 * w**0.65 / w)[None, :]
+    got, b = xs.rule_of_exponents(per_kg, sources, "human")
+    assert close(b[0], 0.65, 1e-9) and close(got[0], 2.0 * 70.0**0.65 / 70.0, 1e-9)
+    # With b near 0.83 it switches to the MLP correction, which is exact when
+    # CL x MLP is itself a power law.
+    mlp = np.array([xs.mlp_years(xs.BRAIN_KG[sp], xs.WEIGHT_KG[sp]) for sp in sources])
+    per_kg = (3.0 * w**1.3 / mlp / w)[None, :]
+    got, b = xs.rule_of_exponents(per_kg, sources, "human")
+    assert 0.70 < b[0] <= 1.0
+    assert close(got[0], 3.0 * 70.0**1.3 / xs.mlp_years(1.45, 70.0) / 70.0, 1e-9)
+    # Sacher's equation gives the textbook human figure of about 93 years.
+    assert abs(xs.mlp_years(1.53, 70.0) - 93.4) < 0.5
+
+
+def test_tang_and_oie_tozer_by_hand():
+    sources = ("rat", "dog")
+    w = np.array([0.25, 10.0])
+    per_kg = (5.0 * w**0.75 / w)[None, :]
+    got = xs.tang(per_kg, sources, np.array([0.2]), np.array([0.1]))[0]
+    assert close(got, 33.35 * (5.0 / 2.0) ** 0.77 / 70.0, 1e-9)
+    # Same binding in both species gives back the source volume.
+    v = xs.oie_tozer(np.array([1.5]), np.array([0.3]), np.array([0.3]))[0]
+    assert close(v, 1.5, 1e-12)
+    # A source volume below plasma plus extracellular space falls back to per kg.
+    assert close(xs.oie_tozer(np.array([0.05]), np.array([0.9]), np.array([0.1]))[0], 0.05)
+
+
+def test_bias_correction_never_uses_the_compound_it_corrects():
+    e = np.log10(np.array([2.0] * 9 + [200.0]))
+    out = xs.cross_validated_correction(e, ("t",))
+    # The outlier's correction is estimated only from the 2-fold errors.
+    assert close(out[-1], math.log10(100.0), 1e-9)
+
+
+def test_cross_species_constants_are_in_step_with_the_interface():
+    js = (REPO / "assets" / "translate.js").read_text(encoding="utf-8")
+    for sp in xs.SPECIES:
+        m = re.search(
+            r"key: '%s',\s+label: '[^']+',\s+bw: ([\d.]+),\s+q: ([\d.]+), km: \d+,\s+brain: ([\d.]+),\s+data: '%s'" % (sp, sp), js
+        )
+        assert m, sp
+        assert float(m.group(1)) == xs.WEIGHT_KG[sp], sp
+        assert float(m.group(2)) == xs.LIVER_FLOW[sp], sp
+        assert float(m.group(3)) == xs.BRAIN_KG[sp], sp
+    assert "var DATA_ORDER = ['%s'];" % "', '".join(xs.SPECIES) in js
+    m = re.search(r"var OT = \{ vp: ([\d.]+), ve: ([\d.]+), vr: ([\d.]+), rei: ([\d.]+) \};", js)
+    assert m and tuple(map(float, m.groups())) == tuple(xs.OIE_TOZER[k] for k in ("vp", "ve", "vr", "rei"))
+    assert "33.35 * Math.pow(ft.a / (rat.fu / tgt.fu), 0.77)" in js
+
+
 # -------------------------------------------------------- pinned table needed
 
 _RESULTS = None
@@ -181,6 +248,36 @@ def test_model_card_section_is_current():
     committed = json.loads((HERE / "results" / "metrics.json").read_text(encoding="utf-8"))
     html = (REPO / "model-card.html").read_text(encoding="utf-8")
     assert report.splice_card(html, report.card_html(committed)) == html
+
+
+_CROSS = None
+
+
+def cross():
+    global _CROSS
+    if _CROSS is None:
+        results()  # skips when the table cannot be reached
+        table = xs.load_table(ev.fetch_table(HERE / ".cache"))
+        _CROSS = ev.strip_private(xs.run(table))
+    return _CROSS
+
+
+def test_cross_species_human_rows_match_the_main_evaluation():
+    # Monkey to human by allometry is the card's monkey row, scored on every
+    # compound with monkey and human clearance.
+    mine = cross()["scenarios"]["monkey>human"]["endpoints"]["cl"]["methods"]["monkey:allometry"]
+    theirs = results()["scenarios"]["monkey|all"]["endpoints"]["cl"]["methods"]["monkey"]
+    assert mine["n"] == 122 and close(mine["gmfe"], theirs["gmfe"], 0.05)
+
+
+def test_committed_cross_species_results_are_current():
+    fresh = cross()
+    committed = json.loads((HERE / "results" / "cross_species.json").read_text(encoding="utf-8"))
+    assert committed["scenarios"] == fresh["scenarios"]
+    assert xs.JS_PATH.read_text(encoding="utf-8") == xs.js_module(xs.compact(fresh))
+    assert (HERE / "results" / "CROSS_SPECIES.md").read_text(encoding="utf-8") == xs.markdown(fresh)
+    table_path = ev.fetch_table(HERE / ".cache")
+    assert xs.REFERENCE_PATH.read_text(encoding="utf-8") == xs.reference_module(xs.reference_compounds(table_path))
 
 
 # -------------------------------------------------------------------- runner
