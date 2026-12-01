@@ -193,13 +193,19 @@ def test_bias_correction_never_uses_the_compound_it_corrects():
 
 
 def test_cross_species_constants_are_in_step_with_the_interface():
-    js = (REPO / "assets" / "app.js").read_text(encoding="utf-8")
+    js = (REPO / "assets" / "translate.js").read_text(encoding="utf-8")
     for sp in xs.SPECIES:
-        m = re.search(r"key: '%s',\s+label: '[^']+',\s+bw: ([\d.]+),\s+q: ([\d.]+), km: \d+,\s+data: '%s'" % (sp, sp), js)
+        m = re.search(
+            r"key: '%s',\s+label: '[^']+',\s+bw: ([\d.]+),\s+q: ([\d.]+), km: \d+,\s+brain: ([\d.]+),\s+data: '%s'" % (sp, sp), js
+        )
         assert m, sp
         assert float(m.group(1)) == xs.WEIGHT_KG[sp], sp
         assert float(m.group(2)) == xs.LIVER_FLOW[sp], sp
+        assert float(m.group(3)) == xs.BRAIN_KG[sp], sp
     assert "var DATA_ORDER = ['%s'];" % "', '".join(xs.SPECIES) in js
+    m = re.search(r"var OT = \{ vp: ([\d.]+), ve: ([\d.]+), vr: ([\d.]+), rei: ([\d.]+) \};", js)
+    assert m and tuple(map(float, m.groups())) == tuple(xs.OIE_TOZER[k] for k in ("vp", "ve", "vr", "rei"))
+    assert "33.35 * Math.pow(ft.a / (rat.fu / tgt.fu), 0.77)" in js
 
 
 # -------------------------------------------------------- pinned table needed

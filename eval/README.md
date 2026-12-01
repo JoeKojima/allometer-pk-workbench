@@ -23,13 +23,14 @@ To use a copy you already have, pass `--animal-csv path/to/Animal_PK_data.csv`.
 | File | What it is |
 | --- | --- |
 | `evaluate.py` | Methods, populations and metrics. The methods mirror `assets/app.js`. |
-| `cross_species.py` | Every source-to-target direction among the four species, and the data file the cross-species screen reads. |
+| `cross_species.py` | Every source-to-target direction among the four species, with bias correction and the named corrections, and the two data files the cross-species screen reads. |
 | `report.py` | Formatting only: the Markdown report and the model card section. |
 | `test_evaluate.py` | Hand-worked metric checks, parity with the worked example on the prediction screen, a check that the fold errors here match the ones in `app.js`, and the reproduction of the card. |
 | `results/REPORT.md` | Full tables. Generated. |
 | `results/metrics.json` | The same figures, machine-readable. Generated. |
 | `results/CROSS_SPECIES.md`, `results/cross_species.json` | Cross-species tables. Generated. |
-| `../assets/cross-species-data.js` | The compact figures the cross-species screen shows. Generated; a test fails if it drifts. |
+| `../assets/cross-species-data.js` | The compact figures the cross-species screen shows, including error quantiles for target attainment. Generated; a test fails if it drifts. |
+| `../assets/reference-compounds.js` | Structures and PK for the similar-compound check. Generated. |
 
 The section of `model-card.html` between the `eval:begin` and `eval:end` comments is generated
 too. Change `report.py` and rerun with `--update-card` instead of editing it in place. A test fails
@@ -99,8 +100,25 @@ Morris, 1993), the same laws on unbound values, and the geometric mean across so
 5. **Pooling helps most when the target sits in the middle.** Rat, dog and human together give
    monkey clearance at 1.74× (n = 100), against 1.87× from human alone.
 
+6. **Dividing out the measured bias helps where the bias is large.** Each method is also scored
+   with its mean bias in that direction divided out, the bias estimated by 10-fold
+   cross-validation so no compound corrects itself. It measurably helped in 45 of 359
+   method-direction pairs: rat to human clearance 2.93× → 2.69×, rat to human volume 2.38× →
+   2.10×, and every liver-blood-flow projection from rat (3.50× → 2.70× to human). Where the bias
+   is small the correction changes nothing. The screen applies it only where it measurably helped.
+7. **The named corrections do not beat simple pooling.** The rule of exponents (Mahmood and
+   Balian 1996) trails the geometric mean of single-species projections in all four
+   three-species combinations, badly towards rat (3.01× against 2.02×). Tang-Mayersohn (2005)
+   ties with pooling for human (0.94×–0.99× of its error, every interval spanning 1). Øie-Tozer
+   volume measurably beat per-kg volume in one combination of 28 (dog, with monkey, to human).
+   They are on the screen because people will ask for them, ranked by what they measured.
+
 PD has no equivalent public dataset, so the screen's PD figures (potency carried over unbound,
-turnover scaled by weight to the 0.25) are shown without ranges.
+turnover scaled by weight to the 0.25, tumor growth carried over unchanged) are shown without
+ranges.
+
+`cross_species.py` also writes `assets/reference-compounds.js`: the name, structure and measured
+PK of each compound in the table, which the screen's similar-compound check compares against.
 
 ## Found while reproducing, not changed here
 
@@ -135,7 +153,9 @@ those numbers.
 
 ## Data
 
-The PKSmart table is not copied into this repository. It is fetched from
-`github.com/srijitseal/PKSmart` (Apache-2.0) at commit `661aa31`. If you use it, cite Seal et al.,
+The evaluation fetches the PKSmart table from `github.com/srijitseal/PKSmart` (Apache-2.0) at
+commit `661aa31` rather than committing it. The one derived copy in the repository is
+`assets/reference-compounds.js` (names, structures and PK, for the similar-compound check), which
+carries the source and licence in its header. If you use it, cite Seal et al.,
 "PKSmart: An Open-Source Computational Model to Predict in vivo Pharmacokinetics of Small
 Molecules", bioRxiv 2024.02.02.578658.

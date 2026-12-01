@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cross-species translation &middot; Allometer</title>
-<meta name="description" content="Project PK, PD and dose equivalents from any measured species to any other.">
+<meta name="description" content="Project PK, PD and doses from any measured species to any other, with measured accuracy.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F3270'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="stylesheet" href="assets/app.css?v=7">
 </head>
 <body class="tx">
 
@@ -39,6 +39,16 @@
       <a href="dose.html"><span class="step">3</span> Dose projection</a>
     </div>
     <div class="rail-group">
+      <div class="rail-label">On this page</div>
+      <a href="#sec-pk">PK projection</a>
+      <a href="#sec-pd">PD and response</a>
+      <a href="#sec-regimen">Regimen and target attainment</a>
+      <a href="#sec-tumor">Tumor growth</a>
+      <a href="#sec-safety">Safety margins</a>
+      <a href="#sec-similar">Similar compounds</a>
+      <a href="#sec-saved">Save and share</a>
+    </div>
+    <div class="rail-group">
       <div class="rail-label">Governance</div>
       <a href="model-card.html"><span class="step">4</span> Model card</a>
       <a class="off" aria-disabled="true" href="#">Data sources</a>
@@ -51,75 +61,128 @@
       <span class="eyebrow">Cross-species translation</span>
       <div class="headrow">
         <h1>Translate PK and PD between any two species</h1>
-        <div class="btnrow">
+        <div class="btnrow noprint">
           <button class="btn ghost" type="button" id="tx-example">Load worked example</button>
           <button class="btn ghost" type="button" id="tx-clear">Clear</button>
         </div>
       </div>
-      <p class="sub">Enter what you measured, in whichever species you ran, and pick the species you want a projection for &mdash; another animal or human. Every range shown is the fold range that held the measured value 80% of the time on the public PKSmart table for that same direction. Where a direction has never been measured, the projection is shown without a range.</p>
+      <p class="sub">Enter what you measured, in whichever species you ran, and pick the species you want a projection for &mdash; another animal, an adult or a child. Every range shown is the fold range that held the measured value 80% of the time on the public PKSmart table for that same direction. Where a direction has never been measured, the projection is shown without a range.</p>
     </div>
 
-    <div class="grid two">
-      <div style="display:flex;flex-direction:column;gap:1.35rem;min-width:0">
+    <!-- ============================== PK ============================== -->
+    <div class="grid two" id="sec-pk">
+      <div class="col">
 
         <section class="panel">
-          <div class="panel-head">
-            <h2>Measured pharmacokinetics</h2>
-            <span class="hint">IV, per kg. Leave blank where you have no study</span>
-          </div>
-          <div class="panel-body" style="padding-bottom:0.25rem">
-            <div class="field"><label for="tx-id">Compound ID</label><input id="tx-id" type="text" placeholder="e.g. BTX-5102" autocomplete="off"></div>
-          </div>
-          <div class="scroller">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Species</th>
-                  <th scope="col" class="n">Body weight<span class="unit">kg</span></th>
-                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
-                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
-                  <th scope="col" class="n">f<sub>u</sub><span class="unit">plasma</span></th>
-                </tr>
-              </thead>
-              <tbody id="tx-inputs"></tbody>
-            </table>
+          <div class="panel-head"><h2>Compound</h2></div>
+          <div class="panel-body">
+            <div class="formgrid">
+              <div class="field"><label for="tx-id">Compound ID</label><input id="tx-id" type="text" placeholder="e.g. BTX-5102" autocomplete="off"></div>
+              <div class="field"><label for="tx-mw">Molecular weight <span class="u">g/mol</span></label><input id="tx-mw" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+            </div>
+            <div class="field"><label for="tx-smiles">Structure <span class="u">SMILES, optional &mdash; used for the similar-compound check</span></label><input id="tx-smiles" type="text" placeholder="e.g. Cc1ccc(cc1)S(=O)(=O)N" autocomplete="off" spellcheck="false" class="mono"></div>
           </div>
         </section>
 
         <section class="panel">
           <div class="panel-head">
-            <h2>Methods for <span id="tx-target-name">human</span></h2>
-            <div class="field" style="flex-direction:row;align-items:center;gap:0.5rem">
-              <label for="tx-target" style="margin:0">Translate to</label>
-              <select id="tx-target"></select>
+            <h2>Measured pharmacokinetics</h2>
+            <span class="hint">IV clearance and volume per kg. Leave blank where you have no study</span>
+          </div>
+          <div class="scroller">
+            <table class="inputs">
+              <thead>
+                <tr>
+                  <th scope="col">Species</th>
+                  <th scope="col" class="n">Weight<span class="unit">kg</span></th>
+                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+                  <th scope="col" class="n">f<sub>u</sub><span class="unit">plasma</span></th>
+                  <th scope="col" class="n">F<span class="unit">oral</span></th>
+                </tr>
+              </thead>
+              <tbody id="tx-inputs"></tbody>
+            </table>
+          </div>
+          <div class="panel-body">
+            <div class="field" style="max-width:22rem"><label for="tx-maturation">Clearance maturation in children</label>
+              <select id="tx-maturation"><option value="gfr">Follows GFR (Rhodin 2009)</option><option value="none">None &mdash; weight only</option></select></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Derive PK from a profile</h2>
+            <span class="hint">Non-compartmental analysis</span>
+          </div>
+          <div class="panel-body">
+            <div class="formgrid">
+              <div class="field"><label for="nca-species">Species</label><select id="nca-species"></select></div>
+              <div class="field"><label for="nca-route">Route</label><select id="nca-route"><option value="iv">IV bolus</option><option value="po">Oral</option></select></div>
+              <div class="field"><label for="nca-dose">Dose <span class="u">mg/kg</span></label><input id="nca-dose" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
             </div>
+            <div class="field"><label for="nca-data">Time <span class="u">h</span>, concentration <span class="u">ng/mL</span> &mdash; one pair per line</label>
+              <textarea id="nca-data" rows="6" class="mono" spellcheck="false" placeholder="0.083, 2410&#10;0.25, 1980&#10;0.5, 1620&#10;1, 1180&#10;2, 690&#10;4, 260&#10;8, 41"></textarea></div>
+            <dl class="kv" id="nca-out"></dl>
+            <div class="btnrow"><button class="btn ghost" type="button" id="nca-use" hidden>Use these values</button></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Methods for <span data-tgt-name>human</span></h2>
+            <div class="field inline"><label for="tx-target">Translate to</label><select id="tx-target"></select></div>
           </div>
           <div class="scroller">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Method</th>
-                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
-                  <th scope="col" class="n">80% range<span class="unit">measured</span></th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th scope="col">Clearance method</th>
+                <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+                <th scope="col" class="n">80% range<span class="unit">measured</span></th>
+              </tr></thead>
               <tbody id="tx-cl-rows"></tbody>
             </table>
           </div>
           <div class="scroller">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Method</th>
-                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
-                  <th scope="col" class="n">80% range<span class="unit">measured</span></th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th scope="col">Volume method</th>
+                <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+                <th scope="col" class="n">80% range<span class="unit">measured</span></th>
+              </tr></thead>
               <tbody id="tx-vss-rows"></tbody>
             </table>
           </div>
           <div class="panel-body">
-            <p class="foot">The recommended row is the one with the lowest measured fold error for exactly the species you entered. An unbound (f<sub>u</sub>-corrected) method replaces its plain counterpart only where it measurably beat it; on the public table that is rare, and between monkey and human it is about 1.3&times; worse.</p>
+            <label class="check"><input type="checkbox" id="tx-bias" checked> Correct for measured bias where it measurably helps</label>
+            <p class="foot">The recommended row has the lowest measured fold error for exactly the species you entered, after bias correction where that is switched on and helped under cross-validation. A binding-corrected method (unbound, &Oslash;ie-Tozer, Tang-Mayersohn) replaces its plain counterpart only where it measurably beat it on the public table.</p>
+          </div>
+        </section>
+
+
+      </div>
+
+      <div class="col">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Projected <span data-tgt-name>human</span> PK</h2>
+            <span class="hint" id="tx-method"></span>
+          </div>
+          <div class="panel-body">
+            <div id="tx-empty" class="empty" style="padding:0">Enter clearance or volume for at least one species other than the target.</div>
+            <div id="tx-result" hidden>
+              <div class="figs">
+                <div class="fig"><span class="v" id="tx-cl"></span><span class="u">mL/min/kg</span><span class="k">Clearance</span><span class="ci" id="tx-cl-ci"></span></div>
+                <div class="fig"><span class="v" id="tx-vss"></span><span class="u">L/kg</span><span class="k">Volume of distribution</span><span class="ci" id="tx-vss-ci"></span></div>
+                <div class="fig"><span class="v" id="tx-thalf"></span><span class="u">h</span><span class="k">Half-life</span><span class="ci" id="tx-mrt"></span></div>
+                <div class="fig"><span class="v" id="tx-f"></span><span class="u">oral</span><span class="k">Bioavailability</span><span class="ci" id="tx-f-ci"></span></div>
+              </div>
+              <p class="foot" id="tx-working"></p>
+              <div id="tx-flags"></div>
+              <div class="btnrow noprint">
+                <a class="btn" href="dose.html" id="tx-dose" hidden>Carry to dose projection</a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -130,100 +193,15 @@
           </div>
           <div class="scroller">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Species</th>
-                  <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
-                  <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
-                  <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
-                  <th scope="col">Source</th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th scope="col">Species<span class="unit">and where its figures come from</span></th>
+                <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+                <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+                <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
+                <th scope="col" class="n">F<span class="unit">* translated</span></th>
+              </tr></thead>
               <tbody id="tx-matrix"></tbody>
             </table>
-          </div>
-        </section>
-
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:1.35rem;min-width:0">
-
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Projected <span id="tx-proj-name">human</span> PK</h2>
-            <span class="hint" id="tx-method"></span>
-          </div>
-          <div class="panel-body">
-            <div id="tx-empty" class="empty" style="padding:0">Enter clearance or volume for at least one species other than the target.</div>
-            <div id="tx-result" hidden>
-              <div class="figs">
-                <div class="fig"><span class="v" id="tx-cl"></span><span class="u">mL/min/kg</span><span class="k">Clearance</span><span class="ci" id="tx-cl-ci"></span></div>
-                <div class="fig"><span class="v" id="tx-vss"></span><span class="u">L/kg</span><span class="k">Volume of distribution</span><span class="ci" id="tx-vss-ci"></span></div>
-                <div class="fig"><span class="v" id="tx-thalf"></span><span class="u">h</span><span class="k">Half-life</span><span class="ci" id="tx-mrt"></span></div>
-              </div>
-              <p class="foot" id="tx-working"></p>
-              <div id="tx-flags"></div>
-              <div class="btnrow">
-                <a class="btn" href="dose.html" id="tx-dose" hidden>Carry to dose projection</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Pharmacodynamics</h2>
-            <span class="hint">Potency is carried over unbound</span>
-          </div>
-          <div class="panel-body">
-            <div class="formgrid">
-              <div class="field"><label for="pd-species">Measured in</label><select id="pd-species"></select></div>
-              <div class="field"><label for="pd-ec50">EC<sub>50</sub>, total plasma <span class="u">ng/mL</span></label><input id="pd-ec50" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
-              <div class="field"><label for="pd-hill">Hill coefficient</label><input id="pd-hill" type="number" min="0.1" step="0.1" value="1" inputmode="decimal"></div>
-              <div class="field"><label for="pd-emax">E<sub>max</sub> <span class="u">% of maximal response</span></label><input id="pd-emax" type="number" min="0" max="100" step="1" value="100" inputmode="decimal"></div>
-              <div class="field"><label for="pd-ratio">Potency ratio <span class="u">target IC<sub>50</sub> &divide; measured-species IC<sub>50</sub>, in vitro</span></label><input id="pd-ratio" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
-              <div class="field"><label for="pd-turnover">Response turnover half-life <span class="u">h, optional</span></label><input id="pd-turnover" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
-            </div>
-            <dl class="kv" id="pd-out" style="margin-top:1rem"></dl>
-            <div id="pd-flags"></div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Dosing regimen in <span id="rg-name">human</span></h2>
-            <span class="hint">One compartment, at steady state</span>
-          </div>
-          <div class="panel-body">
-            <div class="formgrid">
-              <div class="field"><label for="rg-dose">Dose <span class="u">mg/kg</span></label><input id="rg-dose" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
-              <div class="field"><label for="rg-tau">Every <span class="u">h</span></label><input id="rg-tau" type="number" min="0.5" step="any" value="24" inputmode="decimal"></div>
-              <div class="field"><label for="rg-route">Route</label><select id="rg-route"><option value="po">Oral</option><option value="iv">IV bolus</option></select></div>
-              <div class="field"><label for="rg-f">Bioavailability F</label><input id="rg-f" type="number" min="0" max="1" step="0.05" value="0.5" inputmode="decimal"></div>
-              <div class="field"><label for="rg-ka">Absorption k<sub>a</sub> <span class="u">1/h</span></label><input id="rg-ka" type="number" min="0" step="0.1" value="1" inputmode="decimal"></div>
-            </div>
-            <div id="rg-empty" class="empty" style="padding:1rem 0 0">Needs projected clearance and volume for the target.</div>
-            <div id="rg-result" hidden>
-              <figure class="pkchart" style="margin:1rem 0 0">
-                <figcaption class="foot" id="rg-caption"></figcaption>
-                <div class="pkchart-plot" id="rg-chart"></div>
-                <div class="pkchart-tip" id="rg-tip" hidden></div>
-              </figure>
-              <div class="scroller" style="margin-top:0.75rem">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">At steady state</th>
-                      <th scope="col" class="n">Total<span class="unit">ng/mL</span></th>
-                      <th scope="col" class="n">Unbound<span class="unit">ng/mL</span></th>
-                      <th scope="col" class="n">Effect<span class="unit">% of max</span></th>
-                    </tr>
-                  </thead>
-                  <tbody id="rg-rows"></tbody>
-                </table>
-              </div>
-              <dl class="kv" id="rg-out" style="margin-top:0.75rem"></dl>
-            </div>
           </div>
         </section>
 
@@ -240,43 +218,283 @@
           </div>
           <div class="scroller">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Species</th>
-                  <th scope="col" class="n">Body surface area<span class="unit">mg/kg</span></th>
-                  <th scope="col" class="n">Equal exposure<span class="unit">mg/kg</span></th>
-                  <th scope="col" class="n">Per animal<span class="unit">mg, by exposure</span></th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th scope="col">Species</th>
+                <th scope="col" class="n">Body surface area<span class="unit">mg/kg</span></th>
+                <th scope="col" class="n">Equal exposure<span class="unit">mg/kg</span></th>
+                <th scope="col" class="n">Per individual<span class="unit">mg, by exposure</span></th>
+              </tr></thead>
               <tbody id="de-rows"></tbody>
             </table>
           </div>
           <div class="panel-body">
-            <p class="foot">Body surface area uses the FDA K<sub>m</sub> factors (2005 starting-dose guidance, Table 1) and is the convention for carrying a NOAEL across species. Equal exposure matches AUC: dose &times; CL<sub>target</sub> &divide; CL<sub>given</sub>, using measured clearance where you entered it and the recommended projection where you did not, and assuming the same bioavailability in both.</p>
+            <p class="foot">Body surface area uses the FDA K<sub>m</sub> factors (2005 starting-dose guidance, Table 1), the convention for carrying a NOAEL across species; children have none. Equal exposure matches AUC: dose &times; CL<sub>target</sub>/F<sub>target</sub> &divide; CL<sub>given</sub>/F<sub>given</sub>, using measured values where entered and projections otherwise.</p>
           </div>
         </section>
-
       </div>
     </div>
+
+    <!-- ============================== PD ============================== -->
+    <div class="grid two" id="sec-pd">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Pharmacodynamics</h2>
+          <span class="hint">Potency is carried over unbound</span>
+        </div>
+        <div class="panel-body">
+          <div class="formgrid">
+            <div class="field"><label for="pd-species">Measured in</label><select id="pd-species"></select></div>
+            <div class="field"><label for="pd-ec50">EC<sub>50</sub>, total plasma <span class="u">ng/mL</span></label><input id="pd-ec50" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+            <div class="field"><label for="pd-hill">Hill coefficient</label><input id="pd-hill" type="number" min="0.1" step="0.1" value="1" inputmode="decimal"></div>
+            <div class="field"><label for="pd-emax">E<sub>max</sub> <span class="u">% of baseline</span></label><input id="pd-emax" type="number" min="0" step="1" value="100" inputmode="decimal"></div>
+            <div class="field"><label for="pd-ratio">Potency ratio <span class="u">target IC<sub>50</sub> &divide; measured-species IC<sub>50</sub></span></label><input id="pd-ratio" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+            <div class="field"><label for="pd-kd">Target <span class="sym">K<sub>d</sub></span> <span class="u">nM, for occupancy</span></label><input id="pd-kd" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+          </div>
+          <dl class="kv" id="pd-out"></dl>
+          <div id="pd-flags"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Response over time in <span data-tgt-name>human</span></h2>
+          <span class="hint">Indirect response, from the first dose</span>
+        </div>
+        <div class="panel-body">
+          <div class="formgrid">
+            <div class="field"><label for="idr-type">Drug effect</label>
+              <select id="idr-type">
+                <option value="1">Inhibits production (type I)</option>
+                <option value="2">Inhibits loss (type II)</option>
+                <option value="3">Stimulates production (type III)</option>
+                <option value="4">Stimulates loss (type IV)</option>
+              </select></div>
+            <div class="field"><label for="idr-turnover">Response turnover half-life <span class="u">h, in the measured species</span></label><input id="idr-turnover" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+            <div class="field"><label for="idr-days">Simulate for <span class="u">days</span></label><input id="idr-days" type="number" min="1" max="60" step="1" value="14" inputmode="decimal"></div>
+          </div>
+          <div id="idr-empty" class="empty" style="padding:0">Needs an EC<sub>50</sub>, a turnover half-life, and projected clearance and volume for the target.</div>
+          <div id="idr-result" hidden>
+            <figure class="pkchart"><figcaption class="foot" id="idr-caption"></figcaption><div class="pkchart-plot" id="idr-chart"></div><div class="pkchart-tip" hidden></div></figure>
+            <dl class="kv" id="idr-out"></dl>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================ regimen ============================ -->
+    <section class="panel" id="sec-regimen">
+      <div class="panel-head">
+        <h2>Regimen and target attainment in <span data-tgt-name>human</span></h2>
+        <span class="hint">One compartment, steady state, with the measured error for this direction sampled</span>
+      </div>
+      <div class="panel-body">
+        <div class="formgrid six">
+          <div class="field"><label for="rg-dose">Dose <span class="u">mg/kg</span></label><input id="rg-dose" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+          <div class="field"><label for="rg-tau">Every <span class="u">h</span></label><input id="rg-tau" type="number" min="0.5" step="any" value="24" inputmode="decimal"></div>
+          <div class="field"><label for="rg-route">Route</label><select id="rg-route"><option value="po">Oral</option><option value="iv">IV bolus</option></select></div>
+          <div class="field"><label for="rg-f">Bioavailability F</label><input id="rg-f" type="number" min="0" max="1" step="0.05" placeholder="translated" inputmode="decimal"></div>
+          <div class="field"><label for="rg-ka">Absorption <span class="sym">k<sub>a</sub></span> <span class="u">1/h</span></label><input id="rg-ka" type="number" min="0" step="0.1" value="1" inputmode="decimal"></div>
+          <div class="field"><label for="rg-goal">Target</label>
+            <select id="rg-goal">
+              <option value="trough_ec90">Trough &ge; EC90</option>
+              <option value="trough_ec50">Trough &ge; EC50</option>
+              <option value="avg_ec50">Average &ge; EC50</option>
+              <option value="avg_stasis">Average &ge; tumor stasis</option>
+              <option value="trough_occ90">Trough occupancy &ge; 90%</option>
+            </select></div>
+        </div>
+        <div id="rg-empty" class="empty" style="padding:0">Needs projected or measured clearance and volume for the target.</div>
+        <div id="rg-result" hidden>
+          <div class="grid two inner">
+            <div>
+              <figure class="pkchart"><figcaption class="foot" id="rg-caption"></figcaption><div class="pkchart-plot" id="rg-chart"></div><div class="pkchart-tip" hidden></div></figure>
+              <div class="scroller" style="margin-top:0.75rem">
+                <table>
+                  <thead><tr>
+                    <th scope="col">At steady state</th>
+                    <th scope="col" class="n">Total<span class="unit">ng/mL</span></th>
+                    <th scope="col" class="n">Unbound<span class="unit">ng/mL</span></th>
+                    <th scope="col" class="n">Effect<span class="unit">% of E<sub>max</sub></span></th>
+                    <th scope="col" class="n">Occupancy<span class="unit">%</span></th>
+                  </tr></thead>
+                  <tbody id="rg-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="tiles compact" id="rg-tiles"></div>
+              <div class="scroller" style="margin-top:0.75rem">
+                <table>
+                  <thead><tr>
+                    <th scope="col">Dose finder</th>
+                    <th scope="col" class="n">mg/kg<span class="unit">every <span id="rg-tau-echo">24</span> h</span></th>
+                    <th scope="col" class="n">mg<span class="unit">per dose</span></th>
+                    <th scope="col" class="n">Loading<span class="unit">mg/kg</span></th>
+                  </tr></thead>
+                  <tbody id="rg-finder"></tbody>
+                </table>
+              </div>
+              <dl class="kv" id="rg-out" style="margin-top:0.75rem"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== tumor ============================== -->
+    <section class="panel" id="sec-tumor">
+      <div class="panel-head">
+        <h2>Tumor growth inhibition</h2>
+        <span class="hint">Simeoni model, fitted in the PD species and carried to <span data-tgt-name>human</span> unbound</span>
+      </div>
+      <div class="panel-body">
+        <div class="grid two inner">
+          <div>
+            <div class="formgrid">
+              <div class="field"><label for="tg-l0"><span class="sym">&lambda;<sub>0</sub></span> <span class="u">1/day, exponential growth</span></label><input id="tg-l0" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+              <div class="field"><label for="tg-l1"><span class="sym">&lambda;<sub>1</sub></span> <span class="u">mm&sup3;/day, linear growth</span></label><input id="tg-l1" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+              <div class="field"><label for="tg-k2"><span class="sym">k<sub>2</sub></span> <span class="u">mL/ng/day, potency</span></label><input id="tg-k2" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+              <div class="field"><label for="tg-k1"><span class="sym">k<sub>1</sub></span> <span class="u">1/day, damage transit</span></label><input id="tg-k1" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+              <div class="field"><label for="tg-w0">Starting volume <span class="u">mm&sup3;</span></label><input id="tg-w0" type="number" min="0" step="any" value="150" inputmode="decimal"></div>
+              <div class="field"><label for="tg-days">Simulate for <span class="u">days</span></label><input id="tg-days" type="number" min="1" max="90" step="1" value="21" inputmode="decimal"></div>
+            </div>
+            <details class="fitbox">
+              <summary>Fit &lambda;<sub>0</sub>, &lambda;<sub>1</sub>, k<sub>1</sub>, k<sub>2</sub> from tumor volumes in the PD species</summary>
+              <div class="formgrid" style="margin-top:0.75rem">
+                <div class="field"><label for="tg-fit-dose">Study dose <span class="u">mg/kg</span></label><input id="tg-fit-dose" type="number" min="0" step="any" placeholder="&mdash;" inputmode="decimal"></div>
+                <div class="field"><label for="tg-fit-tau">Every <span class="u">h</span></label><input id="tg-fit-tau" type="number" min="0.5" step="any" value="24" inputmode="decimal"></div>
+                <div class="field"><label for="tg-fit-route">Route</label><select id="tg-fit-route"><option value="po">Oral</option><option value="iv">IV bolus</option></select></div>
+              </div>
+              <div class="field" style="margin-top:0.75rem"><label for="tg-fit-data">Day, control mm&sup3;, treated mm&sup3; &mdash; one row per day measured</label>
+                <textarea id="tg-fit-data" rows="6" class="mono" spellcheck="false" placeholder="0, 152, 149&#10;3, 240, 188&#10;7, 450, 230&#10;10, 690, 250&#10;14, 1050, 262"></textarea></div>
+              <div class="btnrow" style="margin-top:0.6rem"><button class="btn ghost" type="button" id="tg-fit">Fit</button></div>
+              <p class="foot" id="tg-fit-out"></p>
+            </details>
+          </div>
+          <div>
+            <div id="tg-empty" class="empty" style="padding:0">Needs &lambda;<sub>0</sub>, &lambda;<sub>1</sub>, k<sub>1</sub>, k<sub>2</sub> and projected PK for the target.</div>
+            <div id="tg-result" hidden>
+              <figure class="pkchart"><figcaption class="foot" id="tg-caption"></figcaption><div class="pkchart-plot" id="tg-chart"></div><div class="pkchart-tip" hidden></div></figure>
+              <dl class="kv" id="tg-out"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== safety ============================== -->
+    <section class="panel" id="sec-safety">
+        <div class="panel-head">
+          <h2>Safety margins</h2>
+          <span class="hint">Toxicology exposure over projected <span data-tgt-name>human</span> exposure</span>
+        </div>
+        <div class="grid two inner flush">
+        <div class="scroller">
+          <table class="inputs">
+            <thead><tr>
+              <th scope="col">Tox species</th>
+              <th scope="col" class="n">NOAEL<span class="unit">mg/kg/day</span></th>
+              <th scope="col" class="n">AUC<sub>0-24</sub><span class="unit">ng&middot;h/mL</span></th>
+              <th scope="col" class="n">C<sub>max</sub><span class="unit">ng/mL</span></th>
+            </tr></thead>
+            <tbody id="sm-inputs"></tbody>
+          </table>
+        </div>
+        <div class="scroller">
+          <table>
+            <thead><tr>
+              <th scope="col">Margin</th>
+              <th scope="col" class="n">AUC<span class="unit">this regimen</span></th>
+              <th scope="col" class="n">AUC, unbound<span class="unit">this regimen</span></th>
+              <th scope="col" class="n">C<sub>max</sub><span class="unit">this regimen</span></th>
+              <th scope="col" class="n">AUC<span class="unit">dose for 80%</span></th>
+            </tr></thead>
+            <tbody id="sm-rows"></tbody>
+          </table>
+        </div>
+        </div>
+        <div class="panel-body"><p class="foot">Where AUC at the NOAEL is blank it is estimated from the NOAEL dose and that species' clearance and bioavailability, and marked as estimated. Margins under 10&times; are flagged, as on the dose screen.</p></div>
+    </section>
+
+    <!-- ============================== similar ============================== -->
+    <section class="panel" id="sec-similar">
+      <div class="panel-head">
+        <h2>Similar compounds in the public table</h2>
+        <span class="hint">How this direction did on the nearest neighbours by structure</span>
+      </div>
+      <div class="panel-body">
+        <div class="btnrow"><button class="btn ghost" type="button" id="sim-run">Find similar compounds</button><span class="foot" id="sim-status">Uses the structure above. Loads RDKit (about 7 MB) the first time.</span></div>
+        <div id="sim-summary"></div>
+      </div>
+      <div class="scroller">
+        <table>
+          <thead><tr>
+            <th scope="col">Compound</th>
+            <th scope="col" class="n">Similarity<span class="unit">Tanimoto, Morgan r2</span></th>
+            <th scope="col">Measured in</th>
+            <th scope="col" class="n">Projected CL<span class="unit">mL/min/kg</span></th>
+            <th scope="col" class="n">Measured CL<span class="unit">mL/min/kg</span></th>
+            <th scope="col" class="n">Fold error</th>
+          </tr></thead>
+          <tbody id="sim-rows"><tr><td colspan="6"><div class="empty" style="padding:0.5rem 0">Not run yet.</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================== saved ============================== -->
+    <section class="panel" id="sec-saved">
+      <div class="panel-head">
+        <h2>Save, compare and share</h2>
+        <span class="hint">Saved in this browser only</span>
+      </div>
+      <div class="panel-body noprint">
+        <div class="btnrow">
+          <button class="btn" type="button" id="sv-save">Save this translation</button>
+          <button class="btn ghost" type="button" id="sv-series" hidden>Add human projection to compounds</button>
+          <button class="btn ghost" type="button" id="sv-link">Copy shareable link</button>
+          <button class="btn ghost" type="button" id="sv-csv">Download CSV</button>
+          <button class="btn ghost" type="button" id="sv-print">Print or save as PDF</button>
+        </div>
+        <div id="sv-msg"></div>
+      </div>
+      <div class="scroller">
+        <table>
+          <thead><tr>
+            <th scope="col">Compound</th>
+            <th scope="col">To</th>
+            <th scope="col" class="n">CL<span class="unit">mL/min/kg</span></th>
+            <th scope="col" class="n">VD<sub>ss</sub><span class="unit">L/kg</span></th>
+            <th scope="col" class="n">t&frac12;<span class="unit">h</span></th>
+            <th scope="col" class="n">Dose for 80%<span class="unit">mg/kg</span></th>
+            <th scope="col">Saved</th>
+            <th scope="col"><span class="sr">Actions</span></th>
+          </tr></thead>
+          <tbody id="sv-rows"></tbody>
+        </table>
+      </div>
+    </section>
 
     <div class="callout" style="margin-top:1.35rem">
       <span class="ttl">What this screen assumes</span>
       <ul>
-        <li>Clearance scales with body weight to the 0.75 power and volume with weight to the 1; the alternatives are the fraction of liver blood flow (Davies &amp; Morris, 1993) and the same laws applied to unbound values.</li>
-        <li>Unbound potency is the same in every species unless you enter an in-vitro potency ratio. Turnover and other physiological times scale with weight to the 0.25 power. Neither has been measured on the public table, so PD figures carry no range.</li>
-        <li>Mouse, rabbit and minipig are not in the public table. Projections to or from them use the same laws, with no measured accuracy.</li>
-        <li>The regimen uses one compartment with V = VD<sub>ss</sub>. It is a first look at exposure and coverage, not a substitute for fitting the measured profile.</li>
+        <li>Clearance scales with body weight to the 0.75 power and volume with weight to the 1. Alternatives are the fraction of liver blood flow (Davies &amp; Morris 1993), the same laws on unbound values, &Oslash;ie-Tozer for volume, the rule of exponents (Mahmood &amp; Balian 1996) and Tang-Mayersohn (2005) for human clearance. Each is used only where the public table says it helps.</li>
+        <li>Oral bioavailability is carried as F<sub>a</sub>F<sub>g</sub> = F &divide; (1 &minus; CL/Q<sub>H</sub>) from each species with F, then multiplied by the target's hepatic availability. It assumes a blood-to-plasma ratio of 1 and hepatic clearance, and has no measured accuracy.</li>
+        <li>Unbound potency is the same in every species unless you enter a potency ratio. Turnover scales with weight to the 0.25 power. Tumor growth rates carry over unchanged from the model species. None of the PD has been measured on public data, so PD figures carry no range.</li>
+        <li>Target attainment samples clearance and volume errors independently from the measured error distribution for this direction. It does not include uncertainty in potency, absorption or bioavailability.</li>
+        <li>Children are scaled from whichever species you entered by weight, with clearance maturation following GFR unless switched off. Mouse, hamster, guinea pig, ferret, marmoset, rabbit, minipig and children are not in the public table, so no projection to or from them has a measured range.</li>
       </ul>
     </div>
 
-    <div class="pagenav">
+    <div class="pagenav noprint">
       <a href="new-compound.html">&larr; Back: new projection</a>
       <a href="eval/results/CROSS_SPECIES.md">How accurate is each direction? &rarr;</a>
     </div>
   </main>
 </div>
 
-<script src="assets/cross-species-data.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/cross-species-data.js?v=7"></script>
+<script src="assets/reference-compounds.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
+<script src="assets/translate.js?v=7"></script>
 </body>
 </html>

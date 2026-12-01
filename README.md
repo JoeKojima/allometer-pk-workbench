@@ -10,7 +10,7 @@ animal data and carry that projection into a first-in-human starting dose.
 | --- | --- | --- |
 | 1 · Program workspace | `index.html` | Compound series queue with species coverage, current projections and review state. Search and filters work. |
 | + · New projection | `new-compound.html` | Enter a compound's measured animal IV PK and get a human projection. The allometry is computed live from your inputs. |
-| ↔ · Cross-species translation | `translate.html` | Enter measured PK in any of seven species (mouse, rat, rabbit, monkey, dog, minipig, human) and project it to any other. Also carries PD potency across species unbound, simulates a steady-state regimen in the target, and converts doses between species by body surface area and by equal exposure. |
+| ↔ · Cross-species translation | `translate.html` | Measured PK in any of ten animal species, adult humans or four child age groups, projected to any other, with the measured accuracy of that exact direction and bias correction where it helps. Derives CL, VD<sub>ss</sub> and F from a pasted concentration-time profile; translates oral bioavailability; carries PD potency, receptor occupancy, an indirect-response model and Simeoni tumor growth (fit from xenograft data) to the target; samples the measured error to give the chance a regimen hits its target and the dose for 50/80/90%; shows safety margins against toxicology exposure, dose equivalents, and how the same projection did on the most similar public compounds. Translations can be saved, compared, shared as a link, exported to CSV or printed. |
 | 2 · Human PK prediction | `prediction.html` | Measured rat/dog/monkey IV PK scaled to human, with every method side by side. Selecting a method updates the projection and triggers an override notice. |
 | 3 · First-in-human dose | `dose.html` | Safety-limited dose (NOAEL → HED → MRSD) and exposure-guided dose, derived independently. Takes a compound carried from either screen above via query parameters; NOAELs are entered, since toxicology cannot be derived from PK. |
 | 4 · Model card | `model-card.html` | Measured accuracy of each scaling method, species coverage, what the displayed range covers, and known limitations. |
@@ -88,7 +88,9 @@ Then open <http://localhost:8731>.
 
 ## Stack
 
-Hand-written HTML, one stylesheet, one script, plus one generated data file
-(`assets/cross-species-data.js`). No framework. Instrument Sans and JetBrains
+Hand-written HTML and one stylesheet. `assets/app.js` runs the original screens and
+`assets/translate.js` the cross-species screen, which also reads two generated data files
+(`assets/cross-species-data.js`, `assets/reference-compounds.js`). The similar-compound check
+loads RDKit.js (pinned, from jsDelivr) the first time it is used; nothing else is fetched. No framework. Instrument Sans and JetBrains
 Mono from Google Fonts; everything else is inline. Light and dark themes follow the system
 setting and can be toggled from the header.
