@@ -1,0 +1,828 @@
+{
+ "Exemplarin": {
+  "values": {
+   "cl": {
+    "value": 3.3333333333333335,
+    "unit": "mL/min/kg",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "14.0 L/h",
+    "sentence": "Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+   },
+   "vss": {
+    "value": 1.5,
+    "unit": "L/kg",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "105 L",
+    "sentence": "Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+   },
+   "t_half": {
+    "value": 6.5,
+    "unit": "h",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "6.5 hours",
+    "sentence": "The terminal half-life is approximately 6.5 hours."
+   },
+   "bound_pct": {
+    "value": 98.0,
+    "unit": "%",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "protein binding is approximately 98%",
+    "sentence": "Plasma protein binding is approximately 98%."
+   },
+   "f_oral": {
+    "value": 0.45,
+    "unit": "fraction",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "bioavailability is 45%",
+    "sentence": "Absolute oral bioavailability is 45%."
+   },
+   "fe": {
+    "value": 0.02,
+    "unit": "fraction",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "2% of the dose is excreted unchanged",
+    "sentence": "Approximately 2% of the dose is excreted unchanged in the urine."
+   }
+  },
+  "fu": {
+   "value": 0.020000000000000018,
+   "censored": "",
+   "confidence": "medium",
+   "sentence": "Plasma protein binding is approximately 98%."
+  },
+  "flags": {
+   "cyp_substrate_any": true,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": true,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": true,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": true,
+   "renal_dominant": false,
+   "metabolic_dominant": true,
+   "high_binding": true,
+   "low_binding": false
+  },
+  "n_mentions": 6,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 3.3333333333333335,
+    "raw": "14.0 L/h",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+   },
+   {
+    "kind": "vss",
+    "value": 1.5,
+    "raw": "105 L",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+   },
+   {
+    "kind": "t_half",
+    "value": 6.5,
+    "raw": "6.5 hours",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "The terminal half-life is approximately 6.5 hours."
+   },
+   {
+    "kind": "bound_pct",
+    "value": 98.0,
+    "raw": "protein binding is approximately 98%",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Plasma protein binding is approximately 98%."
+   },
+   {
+    "kind": "f_oral",
+    "value": 0.45,
+    "raw": "bioavailability is 45%",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "Absolute oral bioavailability is 45%."
+   },
+   {
+    "kind": "fe",
+    "value": 0.02,
+    "raw": "2% of the dose is excreted unchanged",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Approximately 2% of the dose is excreted unchanged in the urine."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 440
+ },
+ "Renalex": {
+  "values": {
+   "cl": {
+    "value": 1.3571428571428572,
+    "unit": "mL/min/kg",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "95 mL/min",
+    "sentence": "The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg."
+   },
+   "vss": {
+    "value": 0.35,
+    "unit": "L/kg",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "0.35 L/kg",
+    "sentence": "The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg."
+   },
+   "t_half": {
+    "value": 2.5,
+    "unit": "h",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "150 minutes",
+    "sentence": "Half-life is 150 minutes."
+   },
+   "bound_pct": {
+    "value": 10.0,
+    "unit": "%",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "lt",
+    "is_range": false,
+    "raw": "10% is bound",
+    "sentence": "Less than 10% is bound to plasma proteins."
+   },
+   "f_oral": null,
+   "fe": {
+    "value": 0.75,
+    "unit": "fraction",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "75% of the dose excreted unchanged",
+    "sentence": "The drug is primarily eliminated by the kidneys, with 75% of the dose excreted unchanged in urine."
+   }
+  },
+  "fu": {
+   "value": 0.9,
+   "censored": "gt",
+   "confidence": "medium",
+   "sentence": "Less than 10% is bound to plasma proteins."
+  },
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": true,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": true,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": true
+  },
+  "n_mentions": 6,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 1.3571428571428572,
+    "raw": "95 mL/min",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg."
+   },
+   {
+    "kind": "vss",
+    "value": 0.35,
+    "raw": "0.35 L/kg",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg."
+   },
+   {
+    "kind": "cl",
+    "value": 1.1428571428571428,
+    "raw": "80 mL/min",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [
+     "partial_clearance"
+    ],
+    "confidence": "low",
+    "sentence": "Renal clearance was 80 mL/min."
+   },
+   {
+    "kind": "fe",
+    "value": 0.75,
+    "raw": "75% of the dose excreted unchanged",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "The drug is primarily eliminated by the kidneys, with 75% of the dose excreted unchanged in urine."
+   },
+   {
+    "kind": "bound_pct",
+    "value": 10.0,
+    "raw": "10% is bound",
+    "censor": "lt",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Less than 10% is bound to plasma proteins."
+   },
+   {
+    "kind": "t_half",
+    "value": 2.5,
+    "raw": "150 minutes",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Half-life is 150 minutes."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 325
+ },
+ "Oralite": {
+  "values": {
+   "cl": null,
+   "vss": null,
+   "t_half": {
+    "value": 9.0,
+    "unit": "h",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "9 hours",
+    "sentence": "Half-life is 9 hours."
+   },
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 3,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 7.142857142857143,
+    "raw": "30 L/h",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [
+     "apparent"
+    ],
+    "confidence": "low",
+    "sentence": "After oral administration, the apparent clearance (CL/F) was 30 L/h and the apparent volume of distribution (Vz/F) was 400 L."
+   },
+   {
+    "kind": "vss",
+    "value": 5.714285714285714,
+    "raw": "400 L",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [
+     "apparent"
+    ],
+    "confidence": "low",
+    "sentence": "After oral administration, the apparent clearance (CL/F) was 30 L/h and the apparent volume of distribution (Vz/F) was 400 L."
+   },
+   {
+    "kind": "t_half",
+    "value": 9.0,
+    "raw": "9 hours",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Half-life is 9 hours."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 147
+ },
+ "Pedimab": {
+  "values": {
+   "cl": {
+    "value": 1.1904761904761905,
+    "unit": "mL/min/kg",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "5.0 L/h",
+    "sentence": "In healthy adults, the clearance was 5.0 L/h."
+   },
+   "vss": null,
+   "t_half": null,
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 2,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 1.9047619047619049,
+    "raw": "8.0 L/h",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [
+     "population:pediatric"
+    ],
+    "confidence": "low",
+    "sentence": "In pediatric patients aged 6 to 12 years, clearance was 8.0 L/h."
+   },
+   {
+    "kind": "cl",
+    "value": 1.1904761904761905,
+    "raw": "5.0 L/h",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "In healthy adults, the clearance was 5.0 L/h."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 110
+ },
+ "Rangeol": {
+  "values": {
+   "cl": {
+    "value": 11.832159566199232,
+    "unit": "mL/min/kg",
+    "confidence": "high",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": true,
+    "raw": "10 to 14 mL/min/kg",
+    "sentence": "Total body clearance ranged from 10 to 14 mL/min/kg following intravenous dosing."
+   },
+   "vss": null,
+   "t_half": null,
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 1,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 11.832159566199232,
+    "raw": "10 to 14 mL/min/kg",
+    "censor": "",
+    "is_range": true,
+    "qualifiers": [],
+    "confidence": "high",
+    "sentence": "Total body clearance ranged from 10 to 14 mL/min/kg following intravenous dosing."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 81
+ },
+ "Bigflow": {
+  "values": {
+   "cl": {
+    "value": 17.142857142857142,
+    "unit": "mL/min/kg",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "",
+    "is_range": false,
+    "raw": "1,200 mL/min",
+    "sentence": "Clearance is 1,200 mL/min."
+   },
+   "vss": null,
+   "t_half": null,
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 1,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 17.142857142857142,
+    "raw": "1,200 mL/min",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Clearance is 1,200 mL/min."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 26
+ },
+ "Stickytab": {
+  "values": {
+   "cl": null,
+   "vss": null,
+   "t_half": null,
+   "bound_pct": {
+    "value": 99.0,
+    "unit": "%",
+    "confidence": "medium",
+    "n_candidates": 1,
+    "conflict": false,
+    "censor": "gt",
+    "is_range": false,
+    "raw": "99% of the drug is bound",
+    "sentence": "Greater than 99% of the drug is bound to plasma proteins."
+   },
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": {
+   "value": 0.010000000000000009,
+   "censored": "lt",
+   "confidence": "medium",
+   "sentence": "Greater than 99% of the drug is bound to plasma proteins."
+  },
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": true,
+   "low_binding": false
+  },
+  "n_mentions": 1,
+  "mentions": [
+   {
+    "kind": "bound_pct",
+    "value": 99.0,
+    "raw": "99% of the drug is bound",
+    "censor": "gt",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Greater than 99% of the drug is bound to plasma proteins."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 57
+ },
+ "Conflictin": {
+  "values": {
+   "cl": {
+    "value": 6.0,
+    "unit": "mL/min/kg",
+    "confidence": "medium",
+    "n_candidates": 2,
+    "conflict": true,
+    "censor": "",
+    "is_range": false,
+    "raw": "4 mL/min/kg",
+    "sentence": "Clearance was 4 mL/min/kg in study A."
+   },
+   "vss": null,
+   "t_half": null,
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": false,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": false,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": false,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": false,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 2,
+  "mentions": [
+   {
+    "kind": "cl",
+    "value": 4.0,
+    "raw": "4 mL/min/kg",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "Clearance was 4 mL/min/kg in study A."
+   },
+   {
+    "kind": "cl",
+    "value": 8.0,
+    "raw": "8 mL/min/kg",
+    "censor": "",
+    "is_range": false,
+    "qualifiers": [],
+    "confidence": "medium",
+    "sentence": "In study B clearance was 8 mL/min/kg."
+   }
+  ],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 75
+ },
+ "Saturan": {
+  "values": {
+   "cl": null,
+   "vss": null,
+   "t_half": null,
+   "bound_pct": null,
+   "f_oral": null,
+   "fe": null
+  },
+  "fu": null,
+  "flags": {
+   "cyp_substrate_any": true,
+   "cyp1a2": false,
+   "cyp2b6": false,
+   "cyp2c19": false,
+   "cyp2c8": false,
+   "cyp2c9": false,
+   "cyp2d6": true,
+   "cyp3a": false,
+   "active_metabolite": false,
+   "aldehyde_oxidase": false,
+   "autoinduction": false,
+   "biliary_fecal": false,
+   "enterohepatic": false,
+   "extensive_metabolism": false,
+   "hydrolysis": false,
+   "mao": false,
+   "nonlinear": true,
+   "prodrug": false,
+   "renal_route_text": false,
+   "sulfation": false,
+   "transporter_substrate": false,
+   "ugt": false,
+   "renal_dominant": false,
+   "metabolic_dominant": true,
+   "high_binding": false,
+   "low_binding": false
+  },
+  "n_mentions": 0,
+  "mentions": [],
+  "label_field": "pharmacokinetics",
+  "set_id": "",
+  "effective_time": "",
+  "text_chars": 142
+ }
+}

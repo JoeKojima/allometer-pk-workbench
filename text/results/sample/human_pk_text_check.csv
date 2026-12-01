@@ -1,0 +1,9 @@
+name,endpoint,table_value,text_value,ratio_text_over_table,fold,confidence,conflict,is_range,raw,sentence
+Bigflow,cl,5.0,17.142857142857142,3.4285714285714284,3.4285714285714284,medium,False,False,"1,200 mL/min","Clearance is 1,200 mL/min."
+Renalex,vss,0.4,0.35,0.8749999999999999,1.142857142857143,high,False,False,0.35 L/kg,The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg.
+Pedimab,cl,1.3,1.1904761904761905,0.9157509157509157,1.092,medium,False,False,5.0 L/h,"In healthy adults, the clearance was 5.0 L/h."
+Conflictin,cl,5.5,6.0,1.0909090909090908,1.0909090909090908,medium,True,False,4 mL/min/kg,Clearance was 4 mL/min/kg in study A.
+Exemplarin,vss,1.4,1.5,1.0714285714285714,1.0714285714285714,high,False,False,105 L,"Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+Exemplarin,cl,3.5,3.3333333333333335,0.9523809523809524,1.05,high,False,False,14.0 L/h,"Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L."
+Renalex,cl,1.4,1.3571428571428572,0.9693877551020409,1.031578947368421,high,False,False,95 mL/min,The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg.
+Rangeol,cl,12.0,11.832159566199232,0.9860132971832694,1.01418510567422,high,False,True,10 to 14 mL/min/kg,Total body clearance ranged from 10 to 14 mL/min/kg following intravenous dosing.

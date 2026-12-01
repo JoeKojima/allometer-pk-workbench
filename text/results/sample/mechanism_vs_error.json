@@ -1,0 +1,345 @@
+{
+ "flags": [
+  "cyp_substrate_any",
+  "ugt",
+  "renal_dominant",
+  "nonlinear",
+  "prodrug",
+  "high_binding",
+  "transporter_substrate",
+  "active_metabolite"
+ ],
+ "min_group": 10,
+ "n_boot": 4000,
+ "results": [
+  {
+   "label": "Clearance, rat single-species",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  },
+  {
+   "label": "Clearance, dog single-species",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  },
+  {
+   "label": "Clearance, monkey single-species",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  },
+  {
+   "label": "Clearance, multi-species fixed b (reference set)",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  },
+  {
+   "label": "Volume, rat single-species",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  },
+  {
+   "label": "Volume, monkey single-species",
+   "n_with_label": 9,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 1,
+     "n_rest": 8,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 2,
+     "n_rest": 7,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 0,
+     "n_rest": 9,
+     "scored": false
+    }
+   ]
+  }
+ ],
+ "fu": [],
+ "n_scored_tests": 0,
+ "n_gmfe_excl_1": 0,
+ "n_bias_excl_1": 0,
+ "expected_by_chance": 0.0
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Exemplarin",
+  "pharmacokinetics": "Following intravenous administration, total body clearance was 14.0 L/h and the volume of distribution at steady state was 105 L. The terminal half-life is approximately 6.5 hours. Plasma protein binding is approximately 98%. Absolute oral bioavailability is 45%. Approximately 2% of the dose is excreted unchanged in the urine. Exemplarin is extensively metabolized by CYP3A4 and by glucuronidation. Pharmacokinetics are dose-proportional."
+ },
+ {
+  "name": "Renalex",
+  "pharmacokinetics": "The systemic clearance after a 10 mg intravenous dose was 95 mL/min and the steady-state volume of distribution was 0.35 L/kg. Renal clearance was 80 mL/min. The drug is primarily eliminated by the kidneys, with 75% of the dose excreted unchanged in urine. Less than 10% is bound to plasma proteins. Half-life is 150 minutes."
+ },
+ {
+  "name": "Oralite",
+  "pharmacokinetics": "After oral administration, the apparent clearance (CL/F) was 30 L/h and the apparent volume of distribution (Vz/F) was 400 L. Half-life is 9 hours."
+ },
+ {
+  "name": "Pedimab",
+  "pharmacokinetics": "In pediatric patients aged 6 to 12 years, clearance was 8.0 L/h. In healthy adults, the clearance was 5.0 L/h."
+ },
+ {
+  "name": "Rangeol",
+  "pharmacokinetics": "Total body clearance ranged from 10 to 14 mL/min/kg following intravenous dosing."
+ },
+ {
+  "name": "Bigflow",
+  "pharmacokinetics": "Clearance is 1,200 mL/min."
+ },
+ {
+  "name": "Stickytab",
+  "pharmacokinetics": "Greater than 99% of the drug is bound to plasma proteins."
+ },
+ {
+  "name": "Conflictin",
+  "pharmacokinetics": "Clearance was 4 mL/min/kg in study A. In study B clearance was 8 mL/min/kg."
+ },
+ {
+  "name": "Saturan",
+  "pharmacokinetics": "Exposure increases more than dose-proportionally due to saturable metabolism by CYP2D6. It inhibits CYP2C9-mediated metabolism of other drugs."
+ }
+]

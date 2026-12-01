@@ -1,0 +1,904 @@
+{
+ "flags": [
+  "cyp_substrate_any",
+  "ugt",
+  "renal_dominant",
+  "nonlinear",
+  "prodrug",
+  "high_binding",
+  "transporter_substrate",
+  "active_metabolite"
+ ],
+ "min_group": 10,
+ "n_boot": 4000,
+ "results": [
+  {
+   "label": "Clearance, rat single-species",
+   "n_with_label": 168,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 61,
+     "n_rest": 107,
+     "gmfe_flagged": 3.1746397048714106,
+     "gmfe_rest": 2.9499992686895773,
+     "bias_flagged": 2.187550566672704,
+     "bias_rest": 1.1349144565068177,
+     "scored": true,
+     "gmfe_ratio": 1.0761493192781777,
+     "gmfe_ratio_ci": [
+      0.7802533844051782,
+      1.4531881874766601
+     ],
+     "bias_ratio": 1.9275026008619383,
+     "bias_ratio_ci": [
+      1.2541462478440966,
+      2.9169958493056423
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": true
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 44,
+     "n_rest": 124,
+     "gmfe_flagged": 3.215452457050993,
+     "gmfe_rest": 2.9663542164468986,
+     "bias_flagged": 1.380307123300615,
+     "bias_rest": 1.462165411586795,
+     "scored": true,
+     "gmfe_ratio": 1.083974543304024,
+     "gmfe_ratio_ci": [
+      0.7419162570940039,
+      1.7182567303513996
+     ],
+     "bias_ratio": 0.9440157128341967,
+     "bias_ratio_ci": [
+      0.51709175294239,
+      1.6196734705292737
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 31,
+     "n_rest": 137,
+     "gmfe_flagged": 2.3463751289084485,
+     "gmfe_rest": 3.210042889659862,
+     "bias_flagged": 1.558388098395334,
+     "bias_rest": 1.414807907453395,
+     "scored": true,
+     "gmfe_ratio": 0.7309482176909704,
+     "gmfe_ratio_ci": [
+      0.5358026013957914,
+      1.0181889327620202
+     ],
+     "bias_ratio": 1.1014838764934374,
+     "bias_ratio_ci": [
+      0.7018903686343211,
+      1.7568993610219152
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 21,
+     "n_rest": 147,
+     "gmfe_flagged": 2.4194346401205222,
+     "gmfe_rest": 3.1285930140878384,
+     "bias_flagged": 1.1093804703453563,
+     "bias_rest": 1.494989525220062,
+     "scored": true,
+     "gmfe_ratio": 0.7733299375233452,
+     "gmfe_ratio_ci": [
+      0.5480284587853747,
+      1.1235231760825377
+     ],
+     "bias_ratio": 0.7420657145955961,
+     "bias_ratio_ci": [
+      0.41981513364462675,
+      1.2606317817998107
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 4,
+     "n_rest": 164,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 39,
+     "n_rest": 129,
+     "gmfe_flagged": 3.8438660849779462,
+     "gmfe_rest": 2.819305885553778,
+     "bias_flagged": 1.547959460768737,
+     "bias_rest": 1.4092101940423152,
+     "scored": true,
+     "gmfe_ratio": 1.3634086690181617,
+     "gmfe_ratio_ci": [
+      0.914638796779993,
+      2.2105173000905984
+     ],
+     "bias_ratio": 1.0984588866252947,
+     "bias_ratio_ci": [
+      0.5779718887972954,
+      2.016000093168291
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 19,
+     "n_rest": 149,
+     "gmfe_flagged": 2.252604946624105,
+     "gmfe_rest": 3.1463520354473626,
+     "bias_flagged": 1.7810384740065395,
+     "bias_rest": 1.4017888185451122,
+     "scored": true,
+     "gmfe_ratio": 0.715941802203268,
+     "gmfe_ratio_ci": [
+      0.4996124537425469,
+      1.0612596264222296
+     ],
+     "bias_ratio": 1.270546925788039,
+     "bias_ratio_ci": [
+      0.7971073462449373,
+      2.0796829083743185
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 54,
+     "n_rest": 114,
+     "gmfe_flagged": 3.41176751031312,
+     "gmfe_rest": 2.863912797595041,
+     "bias_flagged": 1.509961318736684,
+     "bias_rest": 1.4083880124602728,
+     "scored": true,
+     "gmfe_ratio": 1.1912958778556866,
+     "gmfe_ratio_ci": [
+      0.8435987982517733,
+      1.7416947774818192
+     ],
+     "bias_ratio": 1.0721202576120878,
+     "bias_ratio_ci": [
+      0.6258727459701207,
+      1.7587877775227259
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    }
+   ]
+  },
+  {
+   "label": "Clearance, dog single-species",
+   "n_with_label": 137,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 41,
+     "n_rest": 96,
+     "gmfe_flagged": 2.46033335081216,
+     "gmfe_rest": 2.2155857463712625,
+     "bias_flagged": 1.7945462766925113,
+     "bias_rest": 1.2370367598673482,
+     "scored": true,
+     "gmfe_ratio": 1.110466320178197,
+     "gmfe_ratio_ci": [
+      0.8373774106315242,
+      1.4690750613413095
+     ],
+     "bias_ratio": 1.450681446915892,
+     "bias_ratio_ci": [
+      0.9779352514029509,
+      2.1394510844986865
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 32,
+     "n_rest": 105,
+     "gmfe_flagged": 2.5121773441324438,
+     "gmfe_rest": 2.2214114031643093,
+     "bias_flagged": 1.7285796419282313,
+     "bias_rest": 1.2917803469322278,
+     "scored": true,
+     "gmfe_ratio": 1.1308924319709308,
+     "gmfe_ratio_ci": [
+      0.8430983653467657,
+      1.5373657127045353
+     ],
+     "bias_ratio": 1.3381374364715581,
+     "bias_ratio_ci": [
+      0.8908677145987655,
+      2.0484678424673297
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 27,
+     "n_rest": 110,
+     "gmfe_flagged": 2.405090663364295,
+     "gmfe_rest": 2.2578805036178875,
+     "bias_flagged": 1.167465910703997,
+     "bias_rest": 1.441369245390691,
+     "scored": true,
+     "gmfe_ratio": 1.0651983838429568,
+     "gmfe_ratio_ci": [
+      0.7657484383998221,
+      1.5006712530014585
+     ],
+     "bias_ratio": 0.8099700437187759,
+     "bias_ratio_ci": [
+      0.49028183558671956,
+      1.297903316124482
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 18,
+     "n_rest": 119,
+     "gmfe_flagged": 2.2563239928001457,
+     "gmfe_rest": 2.2907093129930383,
+     "bias_flagged": 1.5663082816539553,
+     "bias_rest": 1.3568970492168315,
+     "scored": true,
+     "gmfe_ratio": 0.9849892258271894,
+     "gmfe_ratio_ci": [
+      0.7049184208539983,
+      1.405878431042491
+     ],
+     "bias_ratio": 1.1543309660508076,
+     "bias_ratio_ci": [
+      0.6934092365132888,
+      1.8999365768548135
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 4,
+     "n_rest": 133,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 26,
+     "n_rest": 111,
+     "gmfe_flagged": 2.5573928839903752,
+     "gmfe_rest": 2.226906510951567,
+     "bias_flagged": 1.9966066218492629,
+     "bias_rest": 1.2687111522722339,
+     "scored": true,
+     "gmfe_ratio": 1.1484060383377253,
+     "gmfe_ratio_ci": [
+      0.8295476862930633,
+      1.654601727450723
+     ],
+     "bias_ratio": 1.573728281865722,
+     "bias_ratio_ci": [
+      1.0210477725461788,
+      2.4539572030125716
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": true
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 15,
+     "n_rest": 122,
+     "gmfe_flagged": 1.7885511261117424,
+     "gmfe_rest": 2.3562111715948895,
+     "bias_flagged": 1.265987867706077,
+     "bias_rest": 1.397803527115514,
+     "scored": true,
+     "gmfe_ratio": 0.7590792997136563,
+     "gmfe_ratio_ci": [
+      0.5475734910598825,
+      1.1116379898012092
+     ],
+     "bias_ratio": 0.9056980062988896,
+     "bias_ratio_ci": [
+      0.5587999181382873,
+      1.4464111848705197
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 41,
+     "n_rest": 96,
+     "gmfe_flagged": 2.923251859670721,
+     "gmfe_rest": 2.058315095796423,
+     "bias_flagged": 1.635651626307946,
+     "bias_rest": 1.2870002332579074,
+     "scored": true,
+     "gmfe_ratio": 1.4202159162320227,
+     "gmfe_ratio_ci": [
+      1.06913803689198,
+      1.9008453396312834
+     ],
+     "bias_ratio": 1.2709023542035138,
+     "bias_ratio_ci": [
+      0.8236321916430903,
+      1.9541715837609546
+     ],
+     "gmfe_excludes_1": true,
+     "bias_excludes_1": false
+    }
+   ]
+  },
+  {
+   "label": "Clearance, monkey single-species",
+   "n_with_label": 51,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 17,
+     "n_rest": 34,
+     "gmfe_flagged": 1.8606245482596493,
+     "gmfe_rest": 1.728211154643626,
+     "bias_flagged": 1.3846321231050798,
+     "bias_rest": 0.9965403468901225,
+     "scored": true,
+     "gmfe_ratio": 1.076618758801686,
+     "gmfe_ratio_ci": [
+      0.8243937929428778,
+      1.4157222732634123
+     ],
+     "bias_ratio": 1.389439100409798,
+     "bias_ratio_ci": [
+      0.9228302964946146,
+      2.1004274559209497
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 14,
+     "n_rest": 37,
+     "gmfe_flagged": 1.5388017410325823,
+     "gmfe_rest": 1.8681149043636769,
+     "bias_flagged": 1.3513400178571395,
+     "bias_rest": 1.0329417696550094,
+     "scored": true,
+     "gmfe_ratio": 0.8237190000669331,
+     "gmfe_ratio_ci": [
+      0.638791011925875,
+      1.0788448625237914
+     ],
+     "bias_ratio": 1.3082441407209928,
+     "bias_ratio_ci": [
+      0.9039655429698278,
+      1.923615272983611
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 14,
+     "n_rest": 37,
+     "gmfe_flagged": 1.5455005393660284,
+     "gmfe_rest": 1.8650469867758015,
+     "bias_flagged": 1.0349724620503584,
+     "bias_rest": 1.1426299889947247,
+     "scored": true,
+     "gmfe_ratio": 0.8286657388926223,
+     "gmfe_ratio_ci": [
+      0.6538551132014628,
+      1.0493843598980162
+     ],
+     "bias_ratio": 0.9057809369776104,
+     "bias_ratio_ci": [
+      0.6073426907725651,
+      1.3335725183715115
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 9,
+     "n_rest": 42,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 2,
+     "n_rest": 49,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 6,
+     "n_rest": 45,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 7,
+     "n_rest": 44,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 12,
+     "n_rest": 39,
+     "gmfe_flagged": 1.6500917573920402,
+     "gmfe_rest": 1.8103129734355,
+     "bias_flagged": 1.638210626391411,
+     "bias_rest": 0.9870410937371448,
+     "scored": true,
+     "gmfe_ratio": 0.911495294794578,
+     "gmfe_ratio_ci": [
+      0.7082107279453848,
+      1.1658270384086447
+     ],
+     "bias_ratio": 1.6597187663066808,
+     "bias_ratio_ci": [
+      1.2078394596987843,
+      2.269086698325366
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": true
+    }
+   ]
+  },
+  {
+   "label": "Clearance, multi-species fixed b (reference set)",
+   "n_with_label": 41,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 15,
+     "n_rest": 26,
+     "gmfe_flagged": 1.6707382289031465,
+     "gmfe_rest": 1.8086087939218911,
+     "bias_flagged": 1.4503222295354579,
+     "bias_rest": 1.3439394586293807,
+     "scored": true,
+     "gmfe_ratio": 0.9237698249162118,
+     "gmfe_ratio_ci": [
+      0.685346492699869,
+      1.233940586604249
+     ],
+     "bias_ratio": 1.0791574130984827,
+     "bias_ratio_ci": [
+      0.7147033608615179,
+      1.6137339749072253
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 12,
+     "n_rest": 29,
+     "gmfe_flagged": 1.88316978673957,
+     "gmfe_rest": 1.7071546382976102,
+     "bias_flagged": 1.8046679391858385,
+     "bias_rest": 1.2374274131948373,
+     "scored": true,
+     "gmfe_ratio": 1.1031043963407343,
+     "gmfe_ratio_ci": [
+      0.8095014951988584,
+      1.5318588096755517
+     ],
+     "bias_ratio": 1.4584030707114188,
+     "bias_ratio_ci": [
+      0.984351174375853,
+      2.1554825705944274
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 11,
+     "n_rest": 30,
+     "gmfe_flagged": 1.707103867139814,
+     "gmfe_rest": 1.7755145862774808,
+     "bias_flagged": 1.478080648811627,
+     "bias_rest": 1.3482549233564465,
+     "scored": true,
+     "gmfe_ratio": 0.9614699199508714,
+     "gmfe_ratio_ci": [
+      0.661280939397435,
+      1.4380466169742594
+     ],
+     "bias_ratio": 1.0962916754140104,
+     "bias_ratio_ci": [
+      0.687133132460598,
+      1.796957510574282
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 6,
+     "n_rest": 35,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 1,
+     "n_rest": 40,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 5,
+     "n_rest": 36,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 4,
+     "n_rest": 37,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 11,
+     "n_rest": 30,
+     "gmfe_flagged": 2.0138494441291415,
+     "gmfe_rest": 1.671127778095529,
+     "bias_flagged": 1.5598869084250813,
+     "bias_rest": 1.321885548789944,
+     "scored": true,
+     "gmfe_ratio": 1.2050840579193707,
+     "gmfe_ratio_ci": [
+      0.8065467515693554,
+      1.824028605790467
+     ],
+     "bias_ratio": 1.1800468730844393,
+     "bias_ratio_ci": [
+      0.6753001889454265,
+      2.007771196676563
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    }
+   ]
+  },
+  {
+   "label": "Volume, rat single-species",
+   "n_with_label": 168,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 61,
+     "n_rest": 107,
+     "gmfe_flagged": 2.6380538415516455,
+     "gmfe_rest": 2.2600201265488944,
+     "bias_flagged": 1.986573649274293,
+     "bias_rest": 1.3000203620166515,
+     "scored": true,
+     "gmfe_ratio": 1.1672700656785822,
+     "gmfe_ratio_ci": [
+      0.908381709416363,
+      1.5164113933693493
+     ],
+     "bias_ratio": 1.5281096414464066,
+     "bias_ratio_ci": [
+      1.0934548985345522,
+      2.1509498095656405
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": true
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 44,
+     "n_rest": 124,
+     "gmfe_flagged": 2.292751066422572,
+     "gmfe_rest": 2.4262773927531835,
+     "bias_flagged": 1.9027512751241669,
+     "bias_rest": 1.3990739337347347,
+     "scored": true,
+     "gmfe_ratio": 0.9449665867845826,
+     "gmfe_ratio_ci": [
+      0.734657853825792,
+      1.2137641624113675
+     ],
+     "bias_ratio": 1.360007665960082,
+     "bias_ratio_ci": [
+      0.9836582789258516,
+      1.8953331134003992
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 31,
+     "n_rest": 137,
+     "gmfe_flagged": 2.1018035718940276,
+     "gmfe_rest": 2.4612346526305378,
+     "bias_flagged": 1.4988965731048993,
+     "bias_rest": 1.5203975170512596,
+     "scored": true,
+     "gmfe_ratio": 0.8539630992305611,
+     "gmfe_ratio_ci": [
+      0.6722252970114037,
+      1.0832262869306428
+     ],
+     "bias_ratio": 0.9858583405292187,
+     "bias_ratio_ci": [
+      0.6767555238987557,
+      1.3758807120554966
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 21,
+     "n_rest": 147,
+     "gmfe_flagged": 2.2065876281866084,
+     "gmfe_rest": 2.4180795178639705,
+     "bias_flagged": 1.3740374927859182,
+     "bias_rest": 1.5379156810905559,
+     "scored": true,
+     "gmfe_ratio": 0.9125372477972994,
+     "gmfe_ratio_ci": [
+      0.6531241806455388,
+      1.3086896863705082
+     ],
+     "bias_ratio": 0.893441369823065,
+     "bias_ratio_ci": [
+      0.5392372136493936,
+      1.4278560370985658
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 4,
+     "n_rest": 164,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 39,
+     "n_rest": 129,
+     "gmfe_flagged": 2.50243627875808,
+     "gmfe_rest": 2.357747959026726,
+     "bias_flagged": 1.8600241706758225,
+     "bias_rest": 1.4256031792510524,
+     "scored": true,
+     "gmfe_ratio": 1.0613671699629341,
+     "gmfe_ratio_ci": [
+      0.8318758961693907,
+      1.376277926683267
+     ],
+     "bias_ratio": 1.3047278497604047,
+     "bias_ratio_ci": [
+      0.9184455822587428,
+      1.8622537017424414
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 19,
+     "n_rest": 149,
+     "gmfe_flagged": 2.738302510714596,
+     "gmfe_rest": 2.349530163619653,
+     "bias_flagged": 1.2990002835392886,
+     "bias_rest": 1.5466275553182574,
+     "scored": true,
+     "gmfe_ratio": 1.1654681234208994,
+     "gmfe_ratio_ci": [
+      0.7330013954247014,
+      2.0854393029848834
+     ],
+     "bias_ratio": 0.8398921117579512,
+     "bias_ratio_ci": [
+      0.4116575530711056,
+      1.670468353346896
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 54,
+     "n_rest": 114,
+     "gmfe_flagged": 2.644910472871089,
+     "gmfe_rest": 2.2787824652212065,
+     "bias_flagged": 1.3779390931217153,
+     "bias_rest": 1.586771168358744,
+     "scored": true,
+     "gmfe_ratio": 1.1606682573864466,
+     "gmfe_ratio_ci": [
+      0.8935105304107778,
+      1.565423982135407
+     ],
+     "bias_ratio": 0.8683918138914564,
+     "bias_ratio_ci": [
+      0.5888657246048253,
+      1.2606005315538102
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    }
+   ]
+  },
+  {
+   "label": "Volume, monkey single-species",
+   "n_with_label": 51,
+   "tests": [
+    {
+     "flag": "cyp_substrate_any",
+     "n_flagged": 17,
+     "n_rest": 34,
+     "gmfe_flagged": 2.0207248403950886,
+     "gmfe_rest": 1.6161405484247544,
+     "bias_flagged": 1.3300825755831918,
+     "bias_rest": 1.1706217471532376,
+     "scored": true,
+     "gmfe_ratio": 1.2503397940016299,
+     "gmfe_ratio_ci": [
+      0.9232941319994399,
+      1.72842094247071
+     ],
+     "bias_ratio": 1.1362189185513911,
+     "bias_ratio_ci": [
+      0.7181014448904254,
+      1.8201160232466187
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "ugt",
+     "n_flagged": 14,
+     "n_rest": 37,
+     "gmfe_flagged": 1.9229877548215102,
+     "gmfe_rest": 1.6768453193336725,
+     "bias_flagged": 1.3373807699078248,
+     "bias_rest": 1.1803595095421995,
+     "scored": true,
+     "gmfe_ratio": 1.1467889927889396,
+     "gmfe_ratio_ci": [
+      0.83762007453947,
+      1.5869300372687025
+     ],
+     "bias_ratio": 1.133028335093031,
+     "bias_ratio_ci": [
+      0.6886456798292733,
+      1.7647476408672318
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "renal_dominant",
+     "n_flagged": 14,
+     "n_rest": 37,
+     "gmfe_flagged": 1.44868173761148,
+     "gmfe_rest": 1.8665295955031609,
+     "bias_flagged": 1.2019412560114038,
+     "bias_rest": 1.229024107730051,
+     "scored": true,
+     "gmfe_ratio": 0.7761364947556368,
+     "gmfe_ratio_ci": [
+      0.6053478969304719,
+      1.0071578390681555
+     ],
+     "bias_ratio": 0.97796393777119,
+     "bias_ratio_ci": [
+      0.6841643589339285,
+      1.426754823098678
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    },
+    {
+     "flag": "nonlinear",
+     "n_flagged": 9,
+     "n_rest": 42,
+     "scored": false
+    },
+    {
+     "flag": "prodrug",
+     "n_flagged": 2,
+     "n_rest": 49,
+     "scored": false
+    },
+    {
+     "flag": "high_binding",
+     "n_flagged": 6,
+     "n_rest": 45,
+     "scored": false
+    },
+    {
+     "flag": "transporter_substrate",
+     "n_flagged": 7,
+     "n_rest": 44,
+     "scored": false
+    },
+    {
+     "flag": "active_metabolite",
+     "n_flagged": 12,
+     "n_rest": 39,
+     "gmfe_flagged": 1.598032974964414,
+     "gmfe_rest": 1.7876358883731476,
+     "bias_flagged": 1.3476907820650843,
+     "bias_rest": 1.1851400396635239,
+     "scored": true,
+     "gmfe_ratio": 0.8939365031537361,
+     "gmfe_ratio_ci": [
+      0.6834620163537838,
+      1.2094903548174842
+     ],
+     "bias_ratio": 1.1371574134375804,
+     "bias_ratio_ci": [
+      0.7749998773334925,
+      1.7132906301538138
+     ],
+     "gmfe_excludes_1": false,
+     "bias_excludes_1": false
+    }
+   ]
+  }
+ ],
+ "fu": [
+  {
+   "label": "Clearance, rat single-species",
+   "n": 76,
+   "rho_signed": -0.14558401281733677,
+   "rho_signed_ci": [
+    -0.373716383088153,
+    0.08603722421565173
+   ],
+   "rho_abs": -0.3484455239832053
+  },
+  {
+   "label": "Clearance, dog single-species",
+   "n": 57,
+   "rho_signed": -0.35827923153802077,
+   "rho_signed_ci": [
+    -0.5646360246117109,
+    -0.10562609387954426
+   ],
+   "rho_abs": -0.2421717228111162
+  },
+  {
+   "label": "Volume, rat single-species",
+   "n": 76,
+   "rho_signed": -0.15470737792741932,
+   "rho_signed_ci": [
+    -0.3629640936895872,
+    0.06918780178917615
+   ],
+   "rho_abs": -0.17155893087437837
+  }
+ ],
+ "n_scored_tests": 33,
+ "n_gmfe_excl_1": 1,
+ "n_bias_excl_1": 4,
+ "expected_by_chance": 1.6500000000000001
+}
